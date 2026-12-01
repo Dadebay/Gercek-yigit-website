@@ -89,7 +89,7 @@
  .editorial-inner .h-nav-icon-button:hover,.h-nav.is-scrolled .h-nav-icon-button:hover { background:var(--h-hover); }
  .h-nav-contact:hover { background:var(--h-accent); color:var(--h-accent-ink); }
  .h-button:hover { background:var(--h-button-hover); }
- .h-button-light:hover { background:#e7eccf; }
+ .h-button-light:hover { background:var(--h-button-hover); }
  .p-form-submit:hover { background:var(--h-accent); color:var(--h-accent-ink); border-color:var(--h-accent); }
  .p-form-submit:hover .h-button-arrow { border-left-color:#20251f26; }
  .h-contact-circle:hover { background:var(--h-ink); color:var(--h-paper); }

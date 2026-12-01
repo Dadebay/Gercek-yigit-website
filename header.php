@@ -34,15 +34,31 @@ try {
 // Load menu_settings flags and custom links if DB available
 $menu_enabled = [];
 $custom_header_links = [];
+$has_news = false;
+$has_certificates = false;
+$has_catalogues = false;
 if (isset($pdo)) {
     try {
         $menu_enabled = $pdo->query("SELECT slug, is_enabled FROM menu_settings")->fetchAll(PDO::FETCH_KEY_PAIR) ?: [];
+    } catch (Exception $e) {}
+    try {
+        $has_news = (bool)$pdo->query('SELECT 1 FROM posts LIMIT 1')->fetchColumn();
+    } catch (Exception $e) {}
+    try {
+        $has_certificates = (bool)$pdo->query('SELECT 1 FROM our_partners LIMIT 1')->fetchColumn();
+    } catch (Exception $e) {}
+    try {
+        $has_catalogues = (bool)$pdo->query('SELECT 1 FROM catalogues LIMIT 1')->fetchColumn();
     } catch (Exception $e) {}
     try {
         $stmtCL = $pdo->query("SELECT id, label_en, label_tm, label_ru, url, target, sort_order FROM custom_menu_links WHERE position='header' AND is_enabled=1 ORDER BY sort_order ASC, id ASC");
         $custom_header_links = $stmtCL ? $stmtCL->fetchAll(PDO::FETCH_ASSOC) : [];
     } catch (Exception $e) {}
 }
+// Hide empty CMS sections without changing the saved admin settings.
+$menu_enabled['news'] = $has_news && (int)($menu_enabled['news'] ?? 1) ? 1 : 0;
+$menu_enabled['certificates'] = $has_certificates && (int)($menu_enabled['certificates'] ?? 1) ? 1 : 0;
+$menu_enabled['catalogues'] = $has_catalogues && (int)($menu_enabled['catalogues'] ?? 1) ? 1 : 0;
 // determine current page for nav active state
 $current_page = 'home';
 if (isset($page) && $page) {
@@ -55,18 +71,27 @@ if (isset($page) && $page) {
     if (strpos($req, 'contact') !== false) $current_page = 'contact';
 }
 
-$company_name = 'DEMO';
-$company_address = 'Demo';
+// Saved links should not lead to empty CMS sections.
+if ((!$has_news && in_array($current_page, ['news', 'news_detail'], true))
+    || (!$has_certificates && $current_page === 'certificates')
+    || (!$has_catalogues && $current_page === 'catalogues')) {
+    $redirect_lang = $lang === 'tm' ? 'tkm' : $lang;
+    header('Location: '.$base_path.'index.php?lang='.rawurlencode($redirect_lang), true, 302);
+    exit;
+}
+
+$company_name = 'Gerçek Ýigit';
+$company_address = 'Ashgabat, Turkmenistan';
 $social_facebook = '';
 $social_twitter = '';
 $social_instagram = '';
 $social_linkedin = '';
-$common_email = 'example@gmail.com';
+$common_email = 'info@gercekyigit.com.tm';
 $common_phone = '';
 $secondary_email = '';
 $secondary_phone = '';
-$logo_sm = '';
-$page_header_url = site_media_url('', 'img/generated/project-site.webp');
+$logo_sm = 'img/brand/gercek-yigit-mark.png';
+$page_header_url = site_media_url('', 'img/research/textile-weaving-original.webp');
 $nav_services = [];
 
 if (isset($pdo)) {
@@ -124,7 +149,7 @@ if (isset($pdo)) {
                         $basePath = rtrim(str_replace('\\','/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
                         if ($basePath === '') { $basePath = '/'; }
                         $header_asset = str_starts_with(ltrim($hi, '/'), 'img/') ? $hi : 'uploads/' . ltrim($hi, '/');
-                        $page_header_url = site_media_url($header_asset, 'img/generated/project-site.webp');
+                        $page_header_url = site_media_url($header_asset, 'img/research/textile-weaving-original.webp');
                     }
                 } catch (Exception $e) {
                     // keep default
@@ -135,6 +160,8 @@ if (isset($pdo)) {
 }
 $page_titles = [
   'home' => t('home'), 'about' => t('about_us'), 'services' => t('services'),
+  'agriculture' => ['en'=>'Agricultural machinery','tm'=>'Oba hojalyk tehnikasy','ru'=>'Сельхозтехника'][$lang] ?? 'Agricultural machinery',
+  'komteks' => 'Komteks Kompresör',
   'service_detail' => t('services'), 'projects' => t('projects'),
   'project_detail' => t('projects'), 'certificates' => t('certificates'),
   'news' => t('news'), 'news_detail' => t('news'), 'contact' => t('contact_us'),
@@ -173,15 +200,20 @@ require_once __DIR__ . '/inc/editorial.php';
  <?php if (in_array($current_page,['search','subscribe'],true)): ?><meta name="robots" content="noindex,follow"><?php endif; ?>
  <meta property="og:title" content="<?= htmlspecialchars($page_title . ' | ' . $site_title) ?>">
  <meta property="og:description" content="<?= htmlspecialchars($meta_description) ?>">
- <meta name="theme-color" content="#1b241f">
- <script src="<?= $base_path ?>js/theme.js?v=20261014-2"></script>
- <meta property="og:image" content="<?= htmlspecialchars(site_media_url('','img/generated/sector-textile.webp')) ?>">
- <link rel="icon" href="<?= htmlspecialchars(site_media_url($logo_sm, 'img/favicon.svg')) ?>">
- <link rel="stylesheet" href="<?= $base_path ?>css/home.css?v=20261014-films">
+ <meta name="theme-color" content="#fbf8f0">
+ <meta property="og:image" content="<?= htmlspecialchars(site_media_url('','img/research/textile-weaving-original.webp')) ?>">
+ <link rel="icon" type="image/png" sizes="64x64" href="<?= $base_path ?>img/brand/gercek-yigit-favicon.png?v=20261126">
+ <link rel="stylesheet" href="<?= $base_path ?>css/home.css?v=20261126-hm5">
  <link rel="stylesheet" href="<?= $base_path ?>css/typography.css?v=20261014">
- <link rel="stylesheet" href="<?= $base_path ?>css/pages.css?v=20261014-construction">
- <link rel="stylesheet" href="<?= $base_path ?>css/theme.css?v=20261014-nav-icons">
- <?php if ($is_editorial_home): ?><link rel="preload" as="image" href="<?= $base_path ?>img/generated/textile-film-poster.webp"><?php endif; ?>
+ <link rel="stylesheet" href="<?= $base_path ?>css/pages.css?v=20261127-office3">
+ <?php if ($current_page === 'agriculture'): ?><link rel="stylesheet" href="<?= $base_path ?>css/agriculture.css?v=20261128-brand-details"><?php endif; ?>
+ <link rel="stylesheet" href="<?= $base_path ?>css/theme.css?v=20261127-gold1">
+ <link rel="stylesheet" href="<?= $base_path ?>css/client-brand.css?v=20261126-hm5">
+ <link rel="stylesheet" href="<?= $base_path ?>css/header.css?v=20261126-hd10">
+ <link rel="stylesheet" href="<?= $base_path ?>css/redesign.css?v=20261128-nav-state1">
+ <?php if ($is_editorial_home): ?><link rel="stylesheet" href="<?= $base_path ?>css/home-v2.css?v=20261127-gold1"><?php endif; ?>
+ <?php if ($current_page === 'contact'): ?><link rel="stylesheet" href="<?= $base_path ?>css/contact.css?v=20261127-contact1"><?php endif; ?>
+ <?php if (in_array($current_page,['about','services'],true)): ?><link rel="stylesheet" href="<?= $base_path ?>css/company-pages.css?v=20261128-model-photos2"><?php endif; ?>
 </head>
 <body class="editorial-home<?= $is_editorial_home ? '' : ' editorial-inner' ?>">
 <?php require __DIR__ . '/inc/home-nav.php'; ?>

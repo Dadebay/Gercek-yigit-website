@@ -17,19 +17,19 @@ return json_decode(<<<'JSON'
   "ru": "Путь страницы"
  },
  "representative": {
-  "en": "AI-generated illustrative scene",
-  "tm": "Emeli aň arkaly döredilen temsili görnüş",
-  "ru": "Иллюстрация, созданная с помощью ИИ"
+  "en": "",
+  "tm": "",
+  "ru": ""
  },
  "our_world": {
-  "en": "One company. Four perspectives.",
-  "tm": "Bir kompaniýa. Dört ugur.",
-  "ru": "Одна компания. Четыре направления."
+  "en": "Products and equipment.",
+  "tm": "Önümler we tehnika.",
+  "ru": "Продукция и техника."
  },
  "world_desc": {
-  "en": "Materials, movement and the places we call home. Discover the four disciplines that shape Gerçek Ýigit.",
-  "tm": "Materiallar, hereket we ýaşaýan ýerlerimiz. Gerçek Ýigidiň dört iş ugry bilen tanyşyň.",
-  "ru": "Материалы, движение и места, которые мы называем домом. Откройте четыре направления Gerçek Ýigit."
+  "en": "Cotton textiles, socks and agricultural tractors. See what Gerçek Ýigit makes and supplies.",
+  "tm": "Pagta dokmasy, joraplar we oba hojalyk traktorlary. Gerçek Ýigidiň öndürýän we hödürleýän zatlary bilen tanyşyň.",
+  "ru": "Хлопковый текстиль, носки и сельскохозяйственные тракторы. Узнайте, что производит и поставляет Gerçek Ýigit."
  },
  "collection": {
   "en": "Explore the details",
@@ -67,29 +67,29 @@ return json_decode(<<<'JSON'
   "ru": "Наш подход"
  },
  "together": {
-  "en": "Something great starts here.",
-  "tm": "Uly işler şu ýerden başlanýar.",
-  "ru": "Большое начинается здесь."
+  "en": "Ask about products or tractors.",
+  "tm": "Önümler ýa-da traktorlar barada soraň.",
+  "ru": "Спросите о продукции или тракторах."
  },
  "textile_head": {
-  "en": "From a single thread.",
-  "tm": "Bir sapakdan başlanýar.",
-  "ru": "Всё начинается с нити."
+  "en": "Cotton yarn and finished textiles.",
+  "tm": "Pagta ýüplügi we taýýar dokma önümleri.",
+  "ru": "Хлопковая пряжа и готовый текстиль."
  },
  "socks_head": {
-  "en": "Comfort in every step.",
-  "tm": "Her ädimde rahatlyk.",
-  "ru": "Комфорт в каждом шаге."
+  "en": "Socks for everyday use.",
+  "tm": "Gündelik ulanmak üçin joraplar.",
+  "ru": "Носки на каждый день."
  },
  "construction_head": {
-  "en": "Giving ideas a foundation.",
-  "tm": "Pikirlere binýat berýäris.",
-  "ru": "Создаём основу для идей."
+  "en": "Construction work in practice.",
+  "tm": "Amaly gurluşyk işleri.",
+  "ru": "Строительные работы на практике."
  },
  "machinery_head": {
-  "en": "The power to move forward.",
-  "tm": "Öňe gitmek üçin güýç.",
-  "ru": "Сила для движения вперёд."
+  "en": "Tractors for field work.",
+  "tm": "Meýdan işleri üçin traktorlar.",
+  "ru": "Тракторы для полевых работ."
  },
  "cotton": {
   "en": "Cotton textiles",
@@ -152,14 +152,14 @@ return json_decode(<<<'JSON'
   "ru": "Услуги спецтехники"
  },
  "about_title": {
-  "en": "Good work. Shared purpose.",
-  "tm": "Gowy iş. Bitewi maksat.",
-  "ru": "Хорошая работа. Общая цель."
+  "en": "Textiles, tractors and industrial equipment.",
+  "tm": "Dokma, traktorlar we senagat enjamlary.",
+  "ru": "Текстиль, тракторы и промышленное оборудование."
  },
  "about_intro": {
-  "en": "Rooted in Ashgabat, connected by craft. Get to know the people and purpose behind our work.",
-  "tm": "Aşgabatda ýerleşýän, ussatlygy birleşdirýän kärhana. Işimiziň aňyrsyndaky adamlar we maksatlar bilen tanyşyň.",
-  "ru": "Основаны в Ашхабаде, объединены мастерством. Познакомьтесь с людьми и принципами нашей работы."
+  "en": "Established in Ashgabat in 2020, Gerçek Ýigit works in textile and sock production, agricultural machinery and Komteks equipment. Its Mary branch produces cotton yarn and textiles.",
+  "tm": "2020-nji ýylda Aşgabatda döredilen Gerçek Ýigit dokma we jorap önümçiligi, oba hojalyk tehnikasy hem-de Komteks enjamlary bilen meşgullanýar. Marydaky bölümi pagta ýüplügini we dokma önümlerini öndürýär.",
+  "ru": "Основанная в Ашхабаде в 2020 году компания Gerçek Ýigit занимается производством текстиля и носков, сельскохозяйственной техникой и оборудованием Komteks. Филиал в Мары выпускает хлопковую пряжу и текстиль."
  },
  "our_story": {
   "en": "Our story",
@@ -217,24 +217,24 @@ return json_decode(<<<'JSON'
   "ru": "Каталог для скачивания пока не опубликован. Расскажите, что вам нужно, и мы обсудим детали."
  },
  "projects_title": {
-  "en": "Ideas taking shape.",
-  "tm": "Pikirler durmuşa geçýär.",
-  "ru": "Идеи обретают форму."
+  "en": "Construction projects.",
+  "tm": "Gurluşyk taslamalary.",
+  "ru": "Строительные проекты."
  },
  "projects_desc": {
-  "en": "Discover our construction work and the expertise behind it.",
-  "tm": "Gurluşyk işlerimiz we tejribämiz bilen tanyşyň.",
-  "ru": "Знакомство со строительными работами и нашим опытом."
+  "en": "A place for our construction project records and site work.",
+  "tm": "Gurluşyk taslamalarymyz we meýdança işlerimiz üçin sahypa.",
+  "ru": "Страница наших строительных проектов и работ на площадках."
  },
  "project_empty": {
-  "en": "Explore our construction work.",
-  "tm": "Gurluşyk işlerimize göz aýlaň.",
-  "ru": "Познакомьтесь с нашими работами."
+  "en": "Project records are being prepared.",
+  "tm": "Taslama ýazgylary taýýarlanýar.",
+  "ru": "Материалы о проектах готовятся."
  },
  "project_empty_desc": {
-  "en": "A dedicated project archive is being prepared. Our construction page includes selected work and capabilities.",
-  "tm": "Taslamalaryň aýratyn arhiwi taýýarlanýar. Gurluşyk sahypasynda saýlanan işler we mümkinçilikler bilen tanyşyp bilersiňiz.",
-  "ru": "Отдельный архив проектов готовится к публикации. На странице строительства представлены избранные работы и наши возможности."
+  "en": "Individual case studies are not published yet. You can review our construction services and contact the team about relevant experience.",
+  "tm": "Aýratyn taslama maglumatlary entek çap edilmedi. Gurluşyk hyzmatlarymyza seredip, degişli tejribe barada toparymyzdan sorap bilersiňiz.",
+  "ru": "Подробные материалы об отдельных проектах пока не опубликованы. Посмотрите строительные услуги и обратитесь к команде за информацией об опыте."
  },
  "journal_title": {
   "en": "Stories. Ideas. Perspectives.",
@@ -252,14 +252,14 @@ return json_decode(<<<'JSON'
   "ru": "Ко всем новостям"
  },
  "contact_title": {
-  "en": "Let’s make the next move.",
-  "tm": "Indiki ädimi bilelikde ädeliň.",
-  "ru": "Сделаем следующий шаг."
+  "en": "Ask about products and services.",
+  "tm": "Önümler we hyzmatlar barada habarlaşyň.",
+  "ru": "Узнайте о продукции и услугах."
  },
  "contact_desc": {
-  "en": "A production enquiry, a project or a new possibility. Start a conversation with our team.",
-  "tm": "Önümçilik barada sorag, taslama ýa-da täze mümkinçilik. Toparymyz bilen söhbete başlaň.",
-  "ru": "Вопрос о производстве, проект или новая возможность. Начните разговор с нашей командой."
+  "en": "Tell us which textile product, tractor model or Komteks equipment you need.",
+  "tm": "Size gerek bolan dokma önümi, traktor modeli ýa-da Komteks enjamy barada ýazyň.",
+  "ru": "Напишите, какой текстиль, модель трактора или оборудование Komteks вас интересует."
  },
  "write_us": {
   "en": "Write to us",

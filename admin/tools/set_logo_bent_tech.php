@@ -1,4 +1,8 @@
 <?php
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 // Safe, one-off script to set company_info_common.logo_bent_tech to an uploaded file
 // Usage (Windows): C:\xampp\php\php.exe -f C:\xampp\htdocs\gercekyigit\admin\tools\set_logo_bent_tech.php
 
@@ -22,7 +26,7 @@ try {
             break;
         }
     }
-    
+
     // fallback: use favicon.svg in site img folder
     if (!$candidate) {
         $favSvg = realpath(__DIR__ . '/../../img/favicon.svg');
@@ -36,7 +40,7 @@ try {
 
     // Build relative path from admin root
     $relative = 'uploads/company_infos/' . $candidate;
-    
+
     // Ensure a row exists
     $row = $pdo->query('SELECT id FROM company_info_common LIMIT 1')->fetch();
     if ($row) {

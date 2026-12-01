@@ -3,21 +3,12 @@
  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
  const nav = document.querySelector('.h-nav');
  const progress = document.querySelector('.h-reading-progress');
- const parallax = document.querySelector('[data-parallax]');
- const build = document.querySelector('.h-build');
- let framePending = false;
+  let framePending = false;
  const renderScroll = () => {
    framePending = false;
-   nav?.classList.toggle('is-scrolled', window.scrollY > 56);
+   nav?.classList.toggle('is-scrolled', window.scrollY > 16);
    const max = document.documentElement.scrollHeight - window.innerHeight;
    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-   if (parallax && build && !reduced.matches) {
-     const rect = build.getBoundingClientRect();
-     if (rect.bottom > 0 && rect.top < window.innerHeight) {
-       const offset = Math.max(-50, Math.min(50, (window.innerHeight / 2 - rect.top - rect.height / 2) * .12));
-       parallax.style.transform = `translateY(${offset}px)`;
-     }
-   }
  };
  const queueScroll = () => { if (!framePending) { framePending = true; requestAnimationFrame(renderScroll); } };
  window.addEventListener('scroll', queueScroll, {passive:true});
@@ -33,27 +24,6 @@
    target.setAttribute('tabindex','-1');
    target.focus({preventScroll:true});
  }));
- // Reveal each section once. No hidden content when JS or IntersectionObserver fails.
- if ('IntersectionObserver' in window && !reduced.matches) {
-   document.body.classList.add('h-motion-ready');
-   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-     if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveal.unobserve(entry.target); }
-   }), {threshold:.08, rootMargin:'0px 0px -35px 0px'});
-   document.querySelectorAll('.h-reveal').forEach(element => reveal.observe(element));
- }
- // The service links keep their normal click action; hover/focus previews imagery.
- const sectors = [...document.querySelectorAll('[data-sector]')];
- const visuals = [...document.querySelectorAll('[data-sector-image]')];
- const sectorLayout = document.querySelector('.h-sector-layout');
- const showSector = (id, instant = false) => {
-   sectorLayout?.classList.toggle('is-instant',instant);
-   sectors.forEach(element => element.classList.toggle('is-active',element.dataset.sector === id));
-   visuals.forEach(element => element.classList.toggle('is-active',element.dataset.sectorImage === id));
- };
- sectors.forEach(element => {
-   element.addEventListener('pointerenter',event => { if (event.pointerType === 'mouse') showSector(element.dataset.sector); });
-   element.addEventListener('focus',() => showSector(element.dataset.sector,true));
- });
  // Native details provides keyboard support and a readable no-JS menu.
  const menus = [...document.querySelectorAll('.h-dropdown')];
  menus.forEach(menu => menu.addEventListener('toggle',() => {
@@ -63,27 +33,95 @@
  document.addEventListener('keydown',event => {
    if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
  });
+ // Mobile menu: toggle button, Escape, outside click, and auto-close when leaving the mobile breakpoint.
+ const menuButton = document.querySelector('.h-menu-toggle');
+ const mobileMenu = document.getElementById('h-mobile-menu');
+ if (menuButton && mobileMenu) {
+   const wide = window.matchMedia('(min-width: 1081px)');
+   const setMenu = (open, returnFocus = false) => {
+     mobileMenu.hidden = !open;
+     menuButton.setAttribute('aria-expanded', String(open));
+     menuButton.setAttribute('aria-label', open ? menuButton.dataset.closeLabel : menuButton.dataset.openLabel);
+     document.body.classList.toggle('h-menu-open', open);
+     if (open) menus.forEach(menu => { menu.open = false; });
+     if (!open && returnFocus) menuButton.focus();
+   };
+   menuButton.addEventListener('click', () => setMenu(mobileMenu.hidden));
+   mobileMenu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !mobileMenu.hidden) setMenu(false, true); });
+   document.addEventListener('click', event => { if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false); });
+   wide.addEventListener('change', () => { if (wide.matches) setMenu(false); });
+ }
+ // Load one real factory banner at a time; the first frame is visible without JavaScript.
+ const banners = [...document.querySelectorAll('.hv-slides .hv-bg')];
+ if (banners.length > 1) {
+   let activeBanner = 0;
+   let bannerTimer;
+   let bannerInView = true;
+   let changingBanner = false;
+   const shouldRotate = () => !document.hidden && bannerInView && !reduced.matches && !navigator.connection?.saveData;
+   const queueBanner = () => {
+     clearTimeout(bannerTimer);
+     if (shouldRotate()) bannerTimer = window.setTimeout(showNextBanner, 6200);
+   };
+   const showNextBanner = async () => {
+     if (!shouldRotate() || changingBanner) return;
+     changingBanner = true;
+     const nextIndex = (activeBanner + 1) % banners.length;
+     const next = banners[nextIndex];
+     if (next.dataset.src) {
+       next.src = next.dataset.src;
+       delete next.dataset.src;
+     }
+     try { if (next.decode) await next.decode(); } catch (_) {}
+     if (shouldRotate() && next.complete && next.naturalWidth) {
+       banners[activeBanner].classList.remove('is-active');
+       next.classList.add('is-active');
+       activeBanner = nextIndex;
+     }
+     changingBanner = false;
+     queueBanner();
+   };
+   if ('IntersectionObserver' in window) {
+     new IntersectionObserver(entries => {
+       bannerInView = entries[0].isIntersecting;
+       queueBanner();
+     }, {threshold:.05}).observe(document.querySelector('.hv-hero'));
+   }
+   document.addEventListener('visibilitychange', queueBanner);
+   reduced.addEventListener('change', queueBanner);
+   navigator.connection?.addEventListener?.('change', queueBanner);
+   queueBanner();
+ }
  // A single video element plays the selected local film; inactive films stay unloaded.
  const video = document.getElementById('hero-film');
  const videoControl = document.querySelector('.h-film-toggle');
  if (video && videoControl) {
-   const hero = document.querySelector('.h-hero');
-   const poster = document.querySelector('.h-hero-poster');
+   const hero = document.querySelector('[data-film-frame]');
+   const poster = document.querySelector('.hm-hero-media img');
    const filmButtons = [...document.querySelectorAll('[data-hero-film]')];
    const filmSwitcher = document.querySelector('.h-film-switcher');
    const filmName = document.querySelector('.h-film-caption [data-film-name]');
    const filmDuration = document.querySelector('[data-film-duration]');
    let activeFilm = 0;
    let sourceVersion = 0;
-   let userPaused = reduced.matches || Boolean(navigator.connection?.saveData);
+   const smallScreen = window.matchMedia('(max-width: 600px)');
+   const lowBandwidth = () => Boolean(navigator.connection?.saveData) || /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType || '');
+   let userHasChosenPlayback = false;
+   let userPaused = reduced.matches || smallScreen.matches || lowBandwidth();
    let inView = false;
+   const filmIcon = videoControl.querySelector('use');
+   const iconSprite = filmIcon?.getAttribute('href')?.split('#')[0];
    const updateControl = () => {
      videoControl.setAttribute('aria-label',video.paused ? videoControl.dataset.playLabel : videoControl.dataset.pauseLabel);
-     videoControl.querySelector('span').textContent = video.paused ? '▶' : 'Ⅱ';
+     if (filmIcon && iconSprite) filmIcon.setAttribute('href',`${iconSprite}#${video.paused ? 'play' : 'pause'}`);
    };
    const syncPlayback = () => {
      if (!inView || document.hidden || userPaused) { video.pause(); return; }
-     if (!video.getAttribute('src')) { video.src = video.dataset.src; video.load(); }
+     if (!video.getAttribute('src')) {
+       video.src = lowBandwidth() && video.dataset.srcLite ? video.dataset.srcLite : smallScreen.matches && video.dataset.srcMobile ? video.dataset.srcMobile : video.dataset.src;
+       video.load();
+     }
      const version=sourceVersion;
      video.play().catch(error => {
        if (version!==sourceVersion || error.name==='AbortError') return;
@@ -117,7 +155,7 @@
    if (hero && filmButtons.length) hero.dataset.activeFilm=filmButtons[0].dataset.heroFilm;
    video.loop=filmButtons.length<2;
    videoControl.hidden = false;
-   videoControl.addEventListener('click',() => { userPaused = !video.paused; syncPlayback(); });
+   videoControl.addEventListener('click',() => { userHasChosenPlayback = true; userPaused = !video.paused; syncPlayback(); });
    video.addEventListener('playing',() => { video.classList.add('is-playing'); updateControl(); });
    video.addEventListener('pause',updateControl);
    video.addEventListener('ended',() => { if (!userPaused && filmButtons.length>1) selectFilm(activeFilm+1); });
@@ -125,7 +163,9 @@
    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { inView=entries[0].isIntersecting; syncPlayback(); }, {threshold:.05}).observe(hero);
    else inView=true;
    document.addEventListener('visibilitychange',syncPlayback);
-   reduced.addEventListener('change',() => { userPaused=reduced.matches; if (parallax) parallax.style.transform=''; syncPlayback(); });
+   reduced.addEventListener('change',() => { if (!userHasChosenPlayback) userPaused=reduced.matches || smallScreen.matches || lowBandwidth(); syncPlayback(); });
+   smallScreen.addEventListener('change',() => { if (!userHasChosenPlayback) userPaused=reduced.matches || smallScreen.matches || lowBandwidth(); syncPlayback(); });
+   navigator.connection?.addEventListener?.('change',() => { if (!userHasChosenPlayback) userPaused=reduced.matches || smallScreen.matches || lowBandwidth(); syncPlayback(); });
    updateControl();
    syncPlayback();
  }

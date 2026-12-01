@@ -36,7 +36,7 @@ function get_lang() {
         return $saved;
     }
     // Default language
-    return 'en';
+    return 'tm';
 }
 
 function load_translations() {
@@ -66,6 +66,16 @@ function site_media_url($path, $fallback = 'img/generated/textile-about.webp') {
         return $prefix . implode('/', array_map('rawurlencode', explode('/', $candidate)));
     }
     return $prefix . ltrim($fallback, '/');
+}
+
+// Small self-hosted subset of Hugeicons Free (MIT); avoids loading a large icon font.
+function huge_icon($name, $class = '') {
+    static $allowed = ['arrow-up-right', 'arrow-down', 'arrow-right', 'arrow-left', 'arrow-up', 'chevron-down', 'search', 'close', 'download', 'play', 'pause', 'menu', 'globe', 'mail'];
+    if (!in_array($name, $allowed, true)) return '';
+    $class = trim((string)preg_replace('/[^a-z0-9_\- ]/i', '', (string)$class));
+    $classes = 'hgi-icon' . ($class !== '' ? ' ' . $class : '');
+    $href = site_media_url('img/icons/hugeicons.svg') . '?v=4.4.0-3#' . $name;
+    return '<svg class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '"></use></svg>';
 }
 
 // Build a URL to the current page but with a specific language code.

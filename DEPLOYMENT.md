@@ -1,5 +1,19 @@
 # Gerçek Ýigit web sitesi: kurulum ve önizleme
 
+## Güncel ana sayfa ve tarım makineleri — 26 Kasım 2026
+
+Müşterinin sonraki geri bildirimiyle ziyaretçi arayüzü krem beyaz ve altın palete taşındı (`css/client-brand.css`). Otomatik koyu tema kaldırıldı; anasayfa ve traktör giriş görseli açık zeminli yerleşimde gösterilir. Traktör fotoğrafı `object-fit: contain` ile tam kadraja alınır. Sekme simgesi `img/brand/gercek-yigit-favicon.png` dosyasıdır; sağlanan DFAM broşüründeki Gerçek Ýigit amblemi görsel temizleme yöntemiyle hazırlanmıştır. Resmî vektör logo sağlandığında bu dosyanın onunla değiştirilmesi önerilir.
+
+Komteks Kompresör bayiliği kullanıcının şirket bilgisi olarak doğrulamasına dayanır; bağımsız bayilik kaydı bulunamadı. `?page=komteks` sayfası EN/TM/RU dillerinde açılır ve ürün kategorilerini üreticinin resmî sitesine bağlar. Münhasırlık, tarih, stok ve servis kapsamı belirtilmez.
+
+Ana sayfa `pages/home.php` içinde artık şirketin verdiği fabrika videosundan alınmış gerçek görüntüler gösterilir. Eski Gemini filmleri ve temsili inşaat görseli ana sayfada kullanılmaz. Traktör vitrini `?page=agriculture` adresindedir; görseller `img/research/` içinde, kaynaklar ve belirsizlikler teslim edilen `gercek_yigit_rapor.md` raporunda bulunur. Bu değişiklik aşağıdaki Ekim 2026 tarihli tarihsel film açıklamalarının yerini alır.
+
+Ana sayfa videosu `media/real-textile-factory.mp4` (1152×648, 20 fps, 22 sn, 1.551.556 bayt) ve mobil sürümü `media/real-textile-factory-mobile.mp4` (854×480, 20 fps, 22 sn, 1.205.910 bayt) olarak sunulur. İkisi de H.264, sessiz ve hızlı başlangıç düzenindedir. Önceki 9.400.453 baytlık kesite göre masaüstü dosyası yaklaşık %83 küçüktür. Poster görseli 143.668 bayttır. Mobil ekranda, veri tasarrufunda, yavaş bağlantıda ve azaltılmış hareket tercihinde video kendiliğinden indirilmez; ziyaretçi oynat düğmesine basarsa ilgili çözünürlük yüklenir. Ekran dışında ve gizli sekmede durur; oynat/durdur düğmesi korunur.
+
+Ürün fiyatları ve stok durumu sitede gösterilmez. FMWorld distribütörlüğü 29 Nisan 2026 tarihli habere dayanır; DFAM modelleri şirketin sağladığı broşürlerden gelir. İki üretici ayrı gösterilir.
+
+`admin/tools/` içindeki eski sabit parolalı sıfırlama, kullanıcı dökümü ve parola doğrulama betikleri kaldırıldı. Kalan logo bakım betiği yalnızca PHP CLI üzerinden çalışır; HTTP isteğinde 404 döndürür.
+
 Bu dizin çok dilli PHP web sitesidir. İçerik `gercekyigit_site` veritabanından ve `admin/uploads/` klasöründen gelir. Üretilen temsili görseller `img/generated/` altındadır; gerçek sertifika veya partner kaydı yerine kullanılmaz.
 
 ## Yerel önizleme
@@ -26,7 +40,7 @@ Tarayıcıda `http://127.0.0.1:8765/index.php` adresini açın. `?page=about`, `
 2. Veritabanı dışa aktarımını ve `custom-site-db.json` dosyasını web kökü dışında tutun. Bu proje düzeninde özel dosya yolu `../private-backups/` klasörüdür. `config.php` bu yolu öncelikle kontrol eder; yerel dosya yoksa eski sunucu yolu `dirname(__DIR__, 2)/gercekyigit-private-backups/custom-site-db.json` kullanılmaya devam eder. Sunucudaki klasör yapısı farklıysa `$privateConfigPath` değerini uygun özel dizine ayarlayın.
 3. `GERCEK_DB_HOST`, `GERCEK_DB_NAME`, `GERCEK_DB_USER`, `GERCEK_DB_PASS`, `GERCEK_DB_PORT` ortam değişkenlerini tanımlayın veya özel JSON yapılandırmasını sağlayın. Ortam değişkenleri önceliklidir.
 4. Üretimde geçerli bir TLS sertifikası kurup doğrulayın. HTTPS yönlendirmesini sertifika çalıştıktan sonra etkinleştirin. Üretim modunda PHP hataları ziyaretçiye gösterilmez.
-5. E-posta gönderimini kullanacaksanız yönetim panelinden SMTP ayarlarını tamamlayın ve iletişim formunu gerçek bir test mesajıyla doğrulayın. Harita bağlantısını `contact_settings` tablosundan ayarlayın.
+5. E-posta gönderimi için [Gmail/SMTP kurulumunu](docs/contact-email-setup.md) tamamlayın ve iletişim formunu gerçek bir test mesajıyla doğrulayın. Yerel `inc/mail.local.php` Git ile dağıtılmaz; sunucuda bu dosyayı veya belgelenen ortam değişkenlerini ayrıca yapılandırın. Harita bağlantısını `contact_settings` tablosundan ayarlayın.
 6. Yedek `.sql`, `.gz`, `.orig`, `.txt` dosyalarını web köküne geri koymayın. `.htaccess` bu uzantıları ek önlem olarak engeller.
 
 ## Kontrol listesi

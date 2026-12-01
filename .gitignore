@@ -12,5 +12,10 @@ phpmyadmin
 *.key
 *.pem
 .env
+inc/mail.local.php
+/mail-setup.local.php
 # user-uploaded CMS content (deploy separately)
 admin/uploads/
+# local agent session logs and generated tool state
+/.claude/sessions/
+/.taste-skill/

@@ -1,0 +1,70 @@
+/* Gerçek Ýigit — homepage v2: cinematic hero, soft modern surfaces. Loaded last. */
+:root { --hv-radius:22px; --hv-gold:#d9b86c; --hv-night:#332b1e; }
+
+/* ---------- Hero ---------- */
+.hv-hero { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; gap:clamp(36px,5vw,64px); min-height:max(640px,100svh); padding:calc(72px + 56px) 0 clamp(24px,3vw,40px); background:var(--hv-night); color:#fbf7ec; overflow:hidden; }
+.hv-slides { position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hv-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 50%; opacity:0; transform:scale(1.035); transition:opacity 1100ms ease,transform 7s linear; }
+.hv-bg.is-active { opacity:1; transform:scale(1); }
+.hv-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,#241b10e6 0%,#241b10b3 38%,#241b1033 72%,#241b101a 100%),linear-gradient(0deg,#241b10d9 0%,transparent 45%); }
+.hv-inner,.hv-tiles { position:relative; z-index:2; }
+.hv-inner { display:grid; gap:clamp(22px,3vw,36px); }
+.editorial-home .hv-hero h1 { max-width:15ch; margin:0; color:#fff; font-size:clamp(46px,7.6vw,128px); font-weight:600; line-height:.96; letter-spacing:-.055em; text-wrap:balance; }
+.hv-hero h1 span { display:block; background:linear-gradient(95deg,#f2d99a,#c99a46 70%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hv-row { display:flex; align-items:flex-end; justify-content:space-between; gap:clamp(24px,5vw,80px); flex-wrap:wrap; }
+.editorial-home .hv-lede { max-width:52ch; margin:0; color:#e3dccb; font-size:clamp(16px,1.4vw,20px); line-height:1.55; }
+.hv-cta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.hv-btn,.hv-ghost { display:inline-flex; align-items:center; gap:14px; min-height:54px; padding:0 24px; border-radius:99px; font-size:15px; font-weight:600; transition:background-color 200ms ease,transform 160ms ease,border-color 200ms ease; }
+.editorial-home .hv-btn { background:var(--hv-gold); color:#1d1a10; }
+.editorial-home .hv-ghost { border:1px solid #ffffff55; color:#fff; background:#ffffff0f; backdrop-filter:blur(8px); }
+.hv-btn svg.hgi-icon,.hv-ghost svg.hgi-icon { width:18px; height:18px; transition:transform 200ms ease; }
+.hv-btn:active,.hv-ghost:active { transform:scale(.97); }
+
+/* Sector tiles sit on the bottom edge of the hero */
+.hv-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.hv-tile { position:relative; display:flex; align-items:center; gap:16px; padding:10px 18px 10px 10px; border:1px solid #ffffff2e; border-radius:calc(var(--hv-radius) - 4px); background:#ffffff17; backdrop-filter:blur(16px) saturate(1.2); color:#fff; transition:background-color 220ms ease,transform 220ms var(--ease-out,ease),border-color 220ms ease; }
+.hv-tile img { flex:none; width:72px; height:72px; border-radius:14px; object-fit:cover; }
+.hv-tile span { display:grid; gap:3px; min-width:0; }
+.hv-tile small { font-size:12px; font-weight:600; color:var(--hv-gold); letter-spacing:.06em; }
+.hv-tile strong { font-size:clamp(15px,1.25vw,18px); font-weight:600; line-height:1.25; }
+.hv-tile > svg.hgi-icon { margin-left:auto; flex:none; width:22px; height:22px; opacity:.75; transition:transform 200ms ease,opacity 200ms ease; }
+@media (hover:hover) and (pointer:fine) {
+ .hv-btn:hover { background:#ecd08d; }
+ .hv-ghost:hover { background:#ffffff26; border-color:#ffffff88; }
+ .hv-btn:hover svg.hgi-icon { transform:translate(3px,-3px); }
+ .hv-ghost:hover svg.hgi-icon { transform:translateY(3px); }
+ .hv-tile:hover { background:#ffffff2b; border-color:#ffffff66; transform:translateY(-3px); }
+ .hv-tile:hover > svg.hgi-icon { opacity:1; transform:translate(3px,-3px); }
+}
+/* ---------- Softer surfaces for the rest of the page ---------- */
+.hm-sectors { background:var(--h-surface); }
+.hm-card-img { border-radius:var(--hv-radius); overflow:hidden; }
+.hm-card-img img { transition:transform 700ms var(--ease-out,ease); }
+.hm-photo-main img,.hm-agri-stage > img,.hm-news-img { border-radius:var(--hv-radius); overflow:hidden; }
+.hm-models a,.hm-models span { border-radius:0; }
+.hm-models a { border-radius:var(--hv-radius); overflow:hidden; }
+.editorial-home .hm-models img { display:block; width:100%; height:auto; aspect-ratio:1.35; object-fit:cover; object-position:center; }
+.hm-facts { border-top:0; gap:16px; }
+.hm-facts div,.hm-facts div:first-child { padding:26px 28px; border:1px solid var(--h-line); border-radius:var(--hv-radius); background:var(--h-raised); }
+.hm-komteks { background:#eee1c1; }
+.hm-komteks,.hm-contact { margin-inline:clamp(10px,1.4vw,24px); border-radius:calc(var(--hv-radius) + 8px); }
+.hm-contact { margin-bottom:clamp(10px,1.4vw,24px); }
+.editorial-home .hm-btn,.hm-btn { border-radius:99px; }
+@media (hover:hover) and (pointer:fine) {
+ .hm-card:hover .hm-card-img img,.hm-news-item a:hover img { transform:scale(1.05); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px) {
+ .hv-hero { min-height:0; padding-top:calc(72px + 40px); }
+ .hv-tiles { grid-template-columns:1fr; gap:10px; }
+ .hv-shade { background:linear-gradient(180deg,#241b10cc,#241b1099 45%,#241b10e6); }
+}
+@media (max-width:550px) {
+ .editorial-home .hv-hero h1 { font-size:clamp(40px,12vw,56px); }
+ .hv-cta { width:100%; }
+ .hv-btn,.hv-ghost { flex:1 1 100%; justify-content:space-between; }
+ .hv-tile img { width:56px; height:56px; }
+ .hm-facts div,.hm-facts div:first-child { padding:20px; }
+}
+@media (prefers-reduced-motion:reduce) { .hv-bg,.hv-tile,.hv-btn,.hv-ghost { transition:none; } .hv-bg { transform:none; } }

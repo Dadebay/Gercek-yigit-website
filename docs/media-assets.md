@@ -1,0 +1,11 @@
+# Website media sources
+
+- Homepage banner: `img/banners/spinning.webp`, `weaving.webp`, and `finished-textiles.webp` are optimized stills from the company-supplied film `/Users/dadebay/Downloads/dfam/gerchek yigit_sonky .mp4.mp4`. The third still is near 02:18; the first two use previously extracted frames from the same film. Only the first banner is requested at initial page load. The other two load when displayed.
+- Textile category card: `img/products/cotton-blankets.webp` is a crop of the actual blanket product photograph shown near 00:06 in the company-supplied `Surat +++.mp4.mp4` catalogue film. The printed catalogue border and specifications were removed by cropping.
+- Socks category card: `img/products/cotton-socks.webp` is a generated category image of unbranded cotton socks. It is not a photograph of a specific Gerçek Ýigit SKU and should not be used for stock, model, or specification claims.
+- Tractor model cards: `img/products/df904e-card.webp`, `df1804e-card.webp`, and `c260-4-card.webp` are wide crops of the company-supplied brochure photographs in `img/research/`. The original full images remain available for model details.
+- Agriculture hero: `img/research/df903h-hero-landscape.webp` was produced from the company-supplied `img/research/df903h-source.webp` by extending the photo horizontally. The generated frame may alter small machine and logo details. Product specifications use the original brochure images.
+- Blanket folding concept: `img/concepts/blanket-folding-enhanced.webp` was generated from the company-supplied `img/research/textile-blankets-original.webp`. The original is retained in the gallery. The concept image is not a documentary photograph.
+- Factory film archive: `media/real-textile-factory.mp4`, `media/real-textile-factory-mobile.mp4`, and `media/real-textile-factory-data-saver.mp4` were encoded from the supplied factory film. They are not loaded by the current homepage.
+- Seedance inputs: three start/end pairs from the supplied film are in `/Users/dadebay/Downloads/dfam/seedance-frames/`, with timecodes and prompts in that folder's README.
+- Interface icons: `img/icons/hugeicons.svg` contains icons from `@hugeicons/core-free-icons` 4.4.0. The MIT license is in `img/icons/LICENSE.md`.

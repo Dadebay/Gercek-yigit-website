@@ -1,0 +1,76 @@
+/* Contact keeps the office and enquiry form together in the white and gold palette. */
+.contact-page {
+ --contact-border:#e4dccb;
+ --contact-gold:#d4b15d;
+ --contact-gold-ink:#715322;
+ --contact-white:#fffefa;
+}
+.contact-page .h-shell { width:min(1120px,calc(100% - 2 * var(--rd-gutter))); }
+.contact-page .p-heading { padding-top:104px; padding-bottom:32px; }
+.contact-page .p-breadcrumb { margin-bottom:24px; font-size:12px; }
+.contact-page .p-heading-row { align-items:end; gap:48px; }
+.contact-page .p-heading h1 { margin:0; font-size:clamp(36px,3.5vw,52px); line-height:1.1; letter-spacing:-.035em; }
+.contact-page .p-heading-row > .p-lead { max-width:360px; margin:0; padding:0; font-size:15px; line-height:1.5; }
+.contact-page .p-contact { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:stretch; gap:28px; padding-bottom:64px; }
+.contact-page .p-contact-info { display:flex; flex-direction:column; }
+.contact-page .p-office-location-card { display:flex; flex:1; flex-direction:column; border:1px solid var(--contact-border); border-radius:14px; background:var(--contact-white); box-shadow:none; }
+.contact-office-address { position:relative; padding:24px; }
+.contact-office-address h2 { margin:0 0 12px; color:var(--h-ink); font-size:21px; font-weight:600; line-height:1.2; letter-spacing:-.02em; }
+.contact-office-address address { max-width:38ch; margin:0; font-size:15px; line-height:1.55; font-style:normal; color:var(--h-muted); }
+.contact-directions { display:inline-flex; align-items:center; gap:10px; min-height:28px; margin-top:12px; color:var(--contact-gold-ink); font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.contact-directions svg.hgi-icon { width:17px; height:17px; }
+.contact-page .p-office-location-card iframe { flex:1; width:100%; min-height:280px; height:300px; border:0; border-block:1px solid var(--contact-border); background:var(--h-surface); }
+.contact-office-email { display:flex; align-items:center; gap:12px; min-height:72px; padding:20px 24px; color:var(--h-ink); font-size:15px; }
+.contact-office-email span { min-width:0; overflow-wrap:anywhere; }
+.contact-office-email svg.hgi-icon { width:20px; height:20px; color:var(--contact-gold-ink); }
+.contact-office-email > svg:last-child { width:17px; height:17px; margin-left:auto; }
+.contact-page .p-contact-form { padding:28px; border:1px solid var(--contact-border); border-radius:14px; background:var(--contact-white); }
+.contact-page .p-contact-form h2 { margin:0 0 8px; color:var(--h-ink); font-size:27px; font-weight:600; line-height:1.2; letter-spacing:-.025em; }
+.contact-page .p-form-note { margin:0 0 24px!important; color:var(--h-muted); font-size:12px; line-height:1.5; }
+.contact-page .p-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.contact-page .p-field { min-width:0; }
+.contact-page .p-field label { margin:0 0 7px; color:var(--h-ink); font-size:13px; line-height:1.3; font-weight:500; }
+.contact-page .p-field input,.contact-page .p-field textarea {
+ display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+ padding:10px 12px; min-height:44px; margin:0; border:1px solid #d9cfbc; border-radius:6px;
+ background:#fffefa; color:var(--h-ink); font:inherit; font-size:16px; line-height:1.4;
+ transition:border-color 160ms ease,background-color 160ms ease;
+}
+.contact-page .p-field textarea { height:100px; min-height:100px; resize:vertical; }
+.contact-page .p-field input:focus,.contact-page .p-field textarea:focus { border-color:var(--h-focus); outline:2px solid var(--h-focus); outline-offset:2px; }
+.contact-page .p-field input:autofill { box-shadow:0 0 0 100px var(--contact-white) inset; }
+.contact-page .p-form-submit { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:48px; margin-top:20px; padding:12px 16px; border:1px solid var(--contact-gold); border-radius:6px; background:var(--contact-gold); color:#332b1e!important; font-size:15px; line-height:1.3; }
+.contact-page .p-form-submit svg.hgi-icon { width:19px; height:19px; }
+.contact-page .p-notice { margin-bottom:20px!important; padding:16px; border:1px solid var(--contact-border); border-radius:6px; }
+@media(hover:hover) and (pointer:fine) {
+ .contact-directions:hover,.contact-office-email:hover { color:var(--h-link-hover); }
+ .contact-page .p-field input:hover,.contact-page .p-field textarea:hover { border-color:#b9a57d; }
+ .contact-page .p-form-submit:hover { background:#dec078; border-color:#dec078; }
+}
+@media(max-width:900px) {
+ .contact-page .p-heading-row { display:block; }
+ .contact-page .p-heading-row > .p-lead { max-width:52ch; margin-top:16px; }
+ .contact-page .p-contact { grid-template-columns:1fr; gap:24px; }
+ .contact-page .p-office-location-card { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); }
+ .contact-page .p-office-location-card iframe { grid-column:2; grid-row:1 / span 2; align-self:stretch; height:100%; min-height:280px; border-block:0; border-left:1px solid var(--contact-border); }
+ .contact-office-email { grid-column:1; grid-row:2; align-self:end; padding-top:12px; }
+ .contact-page .p-contact-form { padding:24px; }
+ .contact-office-address { padding:24px; }
+}
+@media(max-width:700px) {
+ .contact-page .p-heading { padding-top:100px; padding-bottom:28px; }
+ .contact-page .p-heading h1 { font-size:38px; }
+ .contact-page .p-contact { grid-template-columns:1fr; gap:24px; padding-bottom:48px; }
+ .contact-page .p-office-location-card { display:flex; }
+ .contact-page .p-office-location-card iframe { flex:none; height:240px; min-height:0; border-left:0; border-block:1px solid var(--contact-border); }
+ .contact-office-address { padding:20px; }
+ .contact-office-email { min-height:64px; padding:18px 20px; font-size:14px; }
+ .contact-page .p-contact-form { padding:24px 20px; }
+ .contact-page .p-contact-form h2 { font-size:26px; }
+ .contact-page .p-field textarea { height:120px; }
+}
+@media(max-width:550px) {
+ .contact-page .p-form-grid { grid-template-columns:1fr; }
+ .contact-page .p-field-wide { grid-column:auto; }
+}
+@media(prefers-reduced-motion:reduce) { .contact-page .p-field input,.contact-page .p-field textarea { transition:none; } }
