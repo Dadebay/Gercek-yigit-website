@@ -34,7 +34,7 @@
  </footer>
  <?php require __DIR__ . '/media-dialog.php'; ?>
  <script src="<?= $base_path ?>js/pages.js?v=20261014" defer></script>
- <script src="<?= $base_path ?>js/home.js?v=20261223-srcset1" defer></script>
+ <script src="<?= $base_path ?>js/home.js?v=20261223-stats1" defer></script>
  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"<?= $base_path ?>index.php\\?page=*"},{"not":{"selector_matches":"[href*='lang=']"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

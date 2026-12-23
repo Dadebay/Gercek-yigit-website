@@ -35,6 +35,7 @@ if (isset($_GET['lang'])) {
 $lang_text = [
     'en' => [
         'dashboard' => 'Dashboard',
+        'visitors' => 'Visitors',
         'contact' => 'Contact Messages',
         'about_us' => 'About Us',
         // 'our_vision' removed
@@ -76,7 +77,7 @@ $action = $_GET['action'] ?? 'list';
     <title><?php echo $t['admin_panel']; ?> - <?php echo $t[$module] ?? ucfirst($module); ?></title>
     <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/icons/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./assets/css/breeze-custom.css">
+    <link rel="stylesheet" href="./assets/css/breeze-custom.css?v=20261223">
     <!-- <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> -->
@@ -140,6 +141,12 @@ $current_user = [
                         <a class="nav-link <?php echo $module === 'dashboard' ? 'active' : ''; ?>" aria-current="page" href="index.php?module=dashboard">
                             <i class="bi bi-house-door"></i> &nbsp;
                             <?php echo $t['dashboard']; ?>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo $module === 'visitors' ? 'active' : ''; ?>" href="index.php?module=visitors">
+                            <i class="bi bi-bar-chart"></i> &nbsp;
+                            <?php echo $t['visitors']; ?>
                         </a>
                     </li>
                     <?php

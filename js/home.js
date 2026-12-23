@@ -1,5 +1,17 @@
 (() => {
  'use strict';
+ // Visitor statistics (track.php). Prefetched pages do not run scripts, so only real visits count.
+ const track = type => {
+   const data = new URLSearchParams({type, page: document.body.dataset.page || 'home'});
+   navigator.sendBeacon?.(new URL('../track.php', scriptUrl), data);
+ };
+ const scriptUrl = document.currentScript.src;
+ track('view');
+ document.addEventListener('click', event => {
+   const href = event.target.closest?.('a[href]')?.href || '';
+   const type = href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'mail' : /\.pdf($|[?#])/i.test(href) ? 'download' : '';
+   if (type) track(type);
+ }, true);
  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
  const nav = document.querySelector('.h-nav');
  const progress = document.querySelector('.h-reading-progress');

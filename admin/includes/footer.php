@@ -14,7 +14,7 @@
         if (typeof jQuery === 'undefined' || typeof $.fn.DataTable === 'undefined') return;
         $(function(){
             // Initialize DataTables on all Bootstrap tables in admin area
-            $('table').each(function(){
+            $('table:not(.no-dt)').each(function(){
                 // skip if already initialized
                 if ($.fn.dataTable.isDataTable(this)) return;
                 try {

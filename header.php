@@ -214,6 +214,6 @@ require_once __DIR__ . '/inc/editorial.php';
  <?php if ($current_page === 'contact'): ?><link rel="stylesheet" href="<?= $base_path ?>css/contact.css?v=20261127-contact1"><?php endif; ?>
  <?php if (in_array($current_page,['about','services'],true)): ?><link rel="stylesheet" href="<?= $base_path ?>css/company-pages.css?v=20261223-1"><?php endif; ?>
 </head>
-<body class="editorial-home<?= $is_editorial_home ? '' : ' editorial-inner' ?>">
+<body class="editorial-home<?= $is_editorial_home ? '' : ' editorial-inner' ?>" data-page="<?= htmlspecialchars($page ?? 'home', ENT_QUOTES, 'UTF-8') ?>">
 <?php require __DIR__ . '/inc/home-nav.php'; ?>
 <main id="home-main">

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../inc/functions.php';
 require_once __DIR__ . '/../inc/contact-mailer.php';
+require_once __DIR__ . '/../inc/visitor-stats.php';
 $lang = get_lang();
 $office_address = '1/2, 2127 (G. Kuliyev) St., Nurly Gadam Building, Ashgabat, Turkmenistan';
 $office_maps_url = 'https://maps.app.goo.gl/FZgbxQoPjz5ViL2X7';
@@ -63,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ], ['name'=>t('name'), 'email'=>t('email'), 'phone'=>t('phone'), 'project'=>t('project')]);
                 $contact_status = ['type' => 'success', 'msg' => t('email_sent_success')];
                 $contact_success = true;
+                stats_record($pdo ?? null, 'contact', 'contact');
             } catch (Throwable $e) {
                 error_log('Contact form delivery failed: ' . $e->getMessage());
                 $contact_status = ['type' => 'danger', 'msg' => t('email_send_failed')];
