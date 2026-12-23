@@ -34,8 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_slider'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $subtitle_en, $subtitle_tm, $subtitle_ru, $image, $project_id, $link_type ?: null, $link_id, $link_url ?: null]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Slider added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding slider.</div>";
+        ? "<div class='alert alert-success'>" . __('Slider added successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding slider.') . "</div>";
 }
 
 // Slider silme
@@ -44,8 +44,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM sliders WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Slider deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting slider.</div>";
+        ? "<div class='alert alert-success'>" . __('Slider deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting slider.') . "</div>";
 }
 
 // Slider düzenleme
@@ -81,8 +81,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_slider'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $subtitle_en, $subtitle_tm, $subtitle_ru, $image, $project_id, $link_type ?: null, $link_id, $link_url ?: null, $id]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Slider updated.</div>"
-        : "<div class='alert alert-danger'>Error updating slider.</div>";
+        ? "<div class='alert alert-success'>" . __('Slider updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating slider.') . "</div>";
 }
 
 // Mevcut sliderları çek
@@ -116,30 +116,28 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
 <div class="row">
     <div class="col-12">
         <?php if ($message): ?>
-            <div id="alert-message" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div id="alert-message" role="status">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
 
         <!-- Add Slider Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addSliderModal">
-            Add Slider
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addSliderModal">
+            <?= __('Add slider') ?>
         </button>
 
         <!-- Sliders List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Sliders List (Images size must be : 1920px-1080px)</h5>
-            </div>
             <div class="card-body">
+<p class="card-hint"><?= __('Recommended picture size: 1920 × 1080 px') ?></p>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Image</th>
-                            <th>Title (EN)</th>
-                            <th>Subtitle (EN)</th>
-                            <th>Target</th>
-                            <th>Actions</th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Subtitle (EN)') ?></th>
+                            <th><?= __('Target') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,13 +155,13 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
                                       $lt = $slider['link_type'] ?? '';
                                       $lid = (int)($slider['link_id'] ?? 0);
                                       if ($lt === 'project' && $lid) {
-                                          echo '<span class="badge bg-info">Project</span> #' . $lid;
+                                          echo '<span class="badge bg-info">' . __('Project') . '</span> #' . $lid;
                                       } elseif ($lt === 'service' && $lid) {
-                                          echo '<span class="badge bg-info">Service</span> #' . $lid;
+                                          echo '<span class="badge bg-info">' . __('Service') . '</span> #' . $lid;
                                       } elseif ($lt === 'news' && $lid) {
-                                          echo '<span class="badge bg-info">News</span> #' . $lid;
+                                          echo '<span class="badge bg-info">' . __('News') . '</span> #' . $lid;
                                       } elseif ($lt === 'catalogue' && $lid) {
-                                          echo '<span class="badge bg-info">Catalogue</span> #' . $lid;
+                                          echo '<span class="badge bg-info">' . __('Catalogue') . '</span> #' . $lid;
                                       } elseif (!empty($slider['link_url'])) {
                                           echo '<span class="badge bg-secondary">URL</span> ' . htmlspecialchars($slider['link_url']);
                                       } else {
@@ -187,8 +185,8 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
                                        data-link-type="<?php echo htmlspecialchars($slider['link_type'] ?? ''); ?>"
                                        data-link-id="<?php echo htmlspecialchars($slider['link_id'] ?? ''); ?>"
                                        data-link-url="<?php echo htmlspecialchars($slider['link_url'] ?? ''); ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $slider['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this slider?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=sliders&delete=<?php echo $slider['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this slider?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -199,76 +197,64 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
 
         <!-- Add Slider Modal -->
         <div class="modal fade" id="addSliderModal" tabindex="-1" aria-labelledby="addSliderModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addSliderModalLabel">Add New Slider</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addSliderModalLabel"><?= __('Add slider') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
-                <!-- Language Tabs -->
-                <ul class="nav nav-tabs" id="addSliderTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="add-en-tab" data-bs-toggle="tab" data-bs-target="#add-en" type="button">English</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="add-tm-tab" data-bs-toggle="tab" data-bs-target="#add-tm" type="button">Turkmen</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="add-ru-tab" data-bs-toggle="tab" data-bs-target="#add-ru" type="button">Russian</button>
-                    </li>
-                </ul>
-                <div class="tab-content mt-3" id="addSliderTabContent">
+                <div>
                     <!-- English -->
-                    <div class="tab-pane fade show active" id="add-en" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="title_en" class="form-label">Title (EN)</label>
+                            <label for="title_en" class="form-label"><?= __('Title (EN)') ?></label>
                             <input type="text" class="form-control" id="title_en" name="title_en" required>
                         </div>
                         <div class="mb-3">
-                            <label for="subtitle_en" class="form-label">Subtitle (EN)</label>
+                            <label for="subtitle_en" class="form-label"><?= __('Subtitle (EN)') ?></label>
                             <input type="text" class="form-control" id="subtitle_en" name="subtitle_en" required>
                         </div>
                     </div>
                     <!-- Turkmen -->
-                    <div class="tab-pane fade" id="add-tm" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="title_tm" class="form-label">Title (TM)</label>
+                            <label for="title_tm" class="form-label"><?= __('Title (TM)') ?></label>
                             <input type="text" class="form-control" id="title_tm" name="title_tm" required>
                         </div>
                         <div class="mb-3">
-                            <label for="subtitle_tm" class="form-label">Subtitle (TM)</label>
+                            <label for="subtitle_tm" class="form-label"><?= __('Subtitle (TM)') ?></label>
                             <input type="text" class="form-control" id="subtitle_tm" name="subtitle_tm" required>
                         </div>
                     </div>
                     <!-- Russian -->
-                    <div class="tab-pane fade" id="add-ru" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="title_ru" class="form-label">Title (RU)</label>
+                            <label for="title_ru" class="form-label"><?= __('Title (RU)') ?></label>
                             <input type="text" class="form-control" id="title_ru" name="title_ru" required>
                         </div>
                         <div class="mb-3">
-                            <label for="subtitle_ru" class="form-label">Subtitle (RU)</label>
+                            <label for="subtitle_ru" class="form-label"><?= __('Subtitle (RU)') ?></label>
                             <input type="text" class="form-control" id="subtitle_ru" name="subtitle_ru" required>
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Click Target</label>
+                    <label class="form-label"><?= __('Click Target') ?></label>
                     <div class="row g-2">
                         <div class="col-12 col-md-4">
                             <select class="form-select" id="link_type" name="link_type">
-                                <option value="">None</option>
-                                <option value="project">Project</option>
-                                <option value="service">Service</option>
-                                <option value="news">News</option>
-                                <option value="catalogue">Catalogue</option>
-                                <option value="url">Custom URL</option>
+                                <option value=""><?= __('None') ?></option>
+                                <option value="project"><?= __('Project') ?></option>
+                                <option value="service"><?= __('Service') ?></option>
+                                <option value="news"><?= __('News') ?></option>
+                                <option value="catalogue"><?= __('Catalogue') ?></option>
+                                <option value="url"><?= __('Custom URL') ?></option>
                             </select>
                         </div>
                         <div class="col-12 col-md-8" id="link_id_wrap">
                             <select class="form-select" id="link_id" name="link_id">
-                                <option value="">-- Select Item --</option>
+                                <option value=""><?= __('-- Select Item --') ?></option>
                                 <!-- dynamically populated via JS -->
                             </select>
                         </div>
@@ -278,13 +264,13 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label for="image" class="form-label">Image</label>
+                    <label for="image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="image" name="image" required>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_slider" class="btn btn-primary">Add Slider</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_slider" class="btn btn-primary"><?= __('Add slider') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -292,77 +278,65 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
 
         <!-- Edit Slider Modal -->
         <div class="modal fade" id="editSliderModal" tabindex="-1" aria-labelledby="editSliderModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editSliderModalLabel">Edit Slider</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editSliderModalLabel"><?= __('Edit slider') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="slider_id" id="edit_slider_id">
-                <!-- Language Tabs -->
-                <ul class="nav nav-tabs" id="editSliderTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="edit-en-tab" data-bs-toggle="tab" data-bs-target="#edit-en" type="button">English</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="edit-tm-tab" data-bs-toggle="tab" data-bs-target="#edit-tm" type="button">Turkmen</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="edit-ru-tab" data-bs-toggle="tab" data-bs-target="#edit-ru" type="button">Russian</button>
-                    </li>
-                </ul>
-                <div class="tab-content mt-3" id="editSliderTabContent">
+                <div>
                     <!-- English -->
-                    <div class="tab-pane fade show active" id="edit-en" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="edit_title_en" class="form-label">Title (EN)</label>
+                            <label for="edit_title_en" class="form-label"><?= __('Title (EN)') ?></label>
                             <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                         </div>
                         <div class="mb-3">
-                            <label for="edit_subtitle_en" class="form-label">Subtitle (EN)</label>
+                            <label for="edit_subtitle_en" class="form-label"><?= __('Subtitle (EN)') ?></label>
                             <input type="text" class="form-control" id="edit_subtitle_en" name="edit_subtitle_en" required>
                         </div>
                     </div>
                     <!-- Turkmen -->
-                    <div class="tab-pane fade" id="edit-tm" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="edit_title_tm" class="form-label">Title (TM)</label>
+                            <label for="edit_title_tm" class="form-label"><?= __('Title (TM)') ?></label>
                             <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm" required>
                         </div>
                         <div class="mb-3">
-                            <label for="edit_subtitle_tm" class="form-label">Subtitle (TM)</label>
+                            <label for="edit_subtitle_tm" class="form-label"><?= __('Subtitle (TM)') ?></label>
                             <input type="text" class="form-control" id="edit_subtitle_tm" name="edit_subtitle_tm" required>
                         </div>
                     </div>
                     <!-- Russian -->
-                    <div class="tab-pane fade" id="edit-ru" role="tabpanel">
+                    <div>
                         <div class="mb-3">
-                            <label for="edit_title_ru" class="form-label">Title (RU)</label>
+                            <label for="edit_title_ru" class="form-label"><?= __('Title (RU)') ?></label>
                             <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru" required>
                         </div>
                         <div class="mb-3">
-                            <label for="edit_subtitle_ru" class="form-label">Subtitle (RU)</label>
+                            <label for="edit_subtitle_ru" class="form-label"><?= __('Subtitle (RU)') ?></label>
                             <input type="text" class="form-control" id="edit_subtitle_ru" name="edit_subtitle_ru" required>
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Click Target</label>
+                    <label class="form-label"><?= __('Click Target') ?></label>
                     <div class="row g-2">
                         <div class="col-12 col-md-4">
                             <select class="form-select" id="edit_link_type" name="edit_link_type">
-                                <option value="">None</option>
-                                <option value="project">Project</option>
-                                <option value="service">Service</option>
-                                <option value="news">News</option>
-                                <option value="catalogue">Catalogue</option>
-                                <option value="url">Custom URL</option>
+                                <option value=""><?= __('None') ?></option>
+                                <option value="project"><?= __('Project') ?></option>
+                                <option value="service"><?= __('Service') ?></option>
+                                <option value="news"><?= __('News') ?></option>
+                                <option value="catalogue"><?= __('Catalogue') ?></option>
+                                <option value="url"><?= __('Custom URL') ?></option>
                             </select>
                         </div>
                         <div class="col-12 col-md-8" id="edit_link_id_wrap">
                             <select class="form-select" id="edit_link_id" name="edit_link_id">
-                                <option value="">-- Select Item --</option>
+                                <option value=""><?= __('-- Select Item --') ?></option>
                             </select>
                         </div>
                         <div class="col-12 d-none" id="edit_link_url_wrap">
@@ -371,15 +345,15 @@ while ($row = $stmt_cats->fetch()) { $catalogues[] = $row; }
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_image" class="form-label">Image</label>
+                    <label for="edit_image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="edit_image" name="edit_image">
                     <img id="edit_image_preview" src="" style="max-width:80px;max-height:40px;" class="mt-2">
                     <input type="hidden" name="old_image" id="edit_old_image">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="edit_slider" class="btn btn-primary">Update Slider</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_slider" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -401,7 +375,6 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('edit_subtitle_ru').value = button.getAttribute('data-subtitle-ru');
         document.getElementById('edit_old_image').value = button.getAttribute('data-image');
         document.getElementById('edit_image_preview').src = button.getAttribute('data-image');
-        document.getElementById('edit_project_id').value = button.getAttribute('data-project-id') || '';
 
         // Prefill link target
         var lt = button.getAttribute('data-link-type') || '';
@@ -462,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

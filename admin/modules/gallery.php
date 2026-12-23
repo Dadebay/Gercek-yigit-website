@@ -31,8 +31,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_gallery'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $description_en, $description_tm, $description_ru, $images]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Gallery item added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding gallery item.</div>";
+        ? "<div class='alert alert-success'>" . __('Album added successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding album.') . "</div>";
 }
 
 // Gallery resmi silme (tekil)
@@ -64,8 +64,8 @@ if (isset($_GET['delete_image']) && isset($_GET['gallery_id'])) {
         $result = $stmt->execute([$updated_images_str, $gallery_id]);
 
         $message = $result
-            ? "<div class='alert alert-success'>Image deleted.</div>"
-            : "<div class='alert alert-danger'>Error deleting image.</div>";
+            ? "<div class='alert alert-success'>" . __('Image deleted.') . "</div>"
+            : "<div class='alert alert-danger'>" . __('Error deleting image.') . "</div>";
     }
 }
 
@@ -86,8 +86,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM gallery WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Gallery item deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting gallery item.</div>";
+        ? "<div class='alert alert-success'>" . __('Album deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting album.') . "</div>";
 }
 
 // Gallery item düzenleme
@@ -123,8 +123,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_gallery'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $description_en, $description_tm, $description_ru, $images_json, $id]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Gallery item updated.</div>"
-        : "<div class='alert alert-danger'>Error updating gallery item.</div>";
+        ? "<div class='alert alert-success'>" . __('Album updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating album.') . "</div>";
 }
 
 // Mevcut gallery itemleri çek
@@ -153,22 +153,19 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
         <?php endif; ?>
 
         <!-- Add Gallery Item Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addGalleryModal">
-            Add Gallery Item
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addGalleryModal">
+            <?= __('Add album') ?>
         </button>
 
         <!-- Gallery Items List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Gallery Items List</h5>
-            </div>
             <div class="card-body">
                 <table id="galleryTable" class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Title (EN)</th>
-                            <th>Images</th>
-                            <th>Actions</th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Images') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -180,7 +177,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                                         $imgs = json_decode($item['images'] ?? '[]', true) ?: [];
                                         $imgCount = count($imgs);
                                     ?>
-                                    <span class="badge bg-primary">Images: <?php echo $imgCount; ?></span>
+                                    <span class="badge bg-primary"><?php echo $imgCount; ?></span>
                                 </td>
                                 <td>
                                     <a href="#" class="btn btn-sm btn-warning"
@@ -194,8 +191,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                                     data-description-tm="<?php echo htmlspecialchars($item['description_tm']); ?>"
                                     data-description-ru="<?php echo htmlspecialchars($item['description_ru']); ?>"
                                     data-images="<?php echo htmlspecialchars($item['images']); ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $item['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this gallery item?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=gallery&delete=<?php echo $item['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this album and its pictures?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -206,45 +203,45 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
         <!-- Add Gallery Modal -->
         <div class="modal fade" id="addGalleryModal" tabindex="-1" aria-labelledby="addGalleryModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addGalleryModalLabel">Add New Gallery Item</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addGalleryModalLabel"><?= __('Add album') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label for="title_en" class="form-label">Title (English)</label>
+                    <label for="title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="title_en" name="title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="title_tm" name="title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_ru" class="form-label">Title (Русский)</label>
+                    <label for="title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="title_ru" name="title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="description_en" class="form-label">Description (English)</label>
+                    <label for="description_en" class="form-label"><?= __('Description (English)') ?></label>
                     <textarea class="form-control" id="description_en" name="description_en" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_tm" class="form-label">Description (Türkmençe)</label>
+                    <label for="description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                     <textarea class="form-control" id="description_tm" name="description_tm" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_ru" class="form-label">Description (Русский)</label>
+                    <label for="description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                     <textarea class="form-control" id="description_ru" name="description_ru" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="images" class="form-label">Images (Multiple)</label>
+                    <label for="images" class="form-label"><?= __('Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="images" name="images[]" multiple required>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_gallery" class="btn btn-primary">Add Gallery Item</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_gallery" class="btn btn-primary"><?= __('Add album') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -252,48 +249,48 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
         <!-- Edit Gallery Modal -->
         <div class="modal fade" id="editGalleryModal" tabindex="-1" aria-labelledby="editGalleryModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editGalleryModalLabel">Edit Gallery Item</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editGalleryModalLabel"><?= __('Edit album') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="gallery_id" id="edit_gallery_id">
                 <div class="mb-3">
-                    <label for="edit_title_en" class="form-label">Title (English)</label>
+                    <label for="edit_title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="edit_title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_ru" class="form-label">Title (Русский)</label>
+                    <label for="edit_title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_en" class="form-label">Description (English)</label>
+                    <label for="edit_description_en" class="form-label"><?= __('Description (English)') ?></label>
                     <textarea class="form-control" id="edit_description_en" name="edit_description_en" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_tm" class="form-label">Description (Türkmençe)</label>
+                    <label for="edit_description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                     <textarea class="form-control" id="edit_description_tm" name="edit_description_tm" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_ru" class="form-label">Description (Русский)</label>
+                    <label for="edit_description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                     <textarea class="form-control" id="edit_description_ru" name="edit_description_ru" rows="3"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_images" class="form-label">Add Images (Multiple)</label>
+                    <label for="edit_images" class="form-label"><?= __('Add Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="edit_images" name="edit_images[]" multiple>
                     <div id="edit_images_preview" class="mt-2"></div>
                     <input type="hidden" name="old_images" id="edit_old_images">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="edit_gallery" class="btn btn-primary">Update Gallery Item</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_gallery" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -328,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <img src="${img}" style="max-width:100px;max-height:80px;" class="border rounded">
                         <a href="index.php?module=gallery&delete_image=${encodeURIComponent(img)}&gallery_id=${projectId}"
                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white text-decoration-none"
-                           onclick="return confirm('Delete this image?');"
+                           onclick="return confirm('<?= __('Delete this image?') ?>');"
                            style="cursor:pointer;">
                             &times;
                         </a>
@@ -346,18 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
-});
-</script>
-<script>
-$(document).ready(function() {
-    $('#galleryTable').DataTable({
-        "paging": true,
-        "searching": true,
-        "ordering": true,
-        "info": true,
-        "lengthChange": true
-    });
 });
 </script>

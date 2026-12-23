@@ -33,8 +33,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_service'])) {
     }
 
     $message = $result
-        ? "<div class='alert alert-success'>Service added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding service.</div>";
+        ? "<div class='alert alert-success'>" . __('Service added successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding service.') . "</div>";
 }
 
 // Service silme
@@ -43,8 +43,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM services WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Service deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting service.</div>";
+        ? "<div class='alert alert-success'>" . __('Service deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting service.') . "</div>";
 }
 
 // Service düzenleme
@@ -84,8 +84,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_service'])) {
     }
 
     $message = $result
-        ? "<div class='alert alert-success'>Service updated.</div>"
-        : "<div class='alert alert-danger'>Error updating service.</div>";
+        ? "<div class='alert alert-success'>" . __('Service updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating service.') . "</div>";
 }
 
 // Mevcut servisleri çek
@@ -121,23 +121,21 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
         <?php endif; ?>
 
         <!-- Add Service Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addServiceModal">
-            Add Service
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addServiceModal">
+            <?= __('Add service') ?>
         </button>
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Services List (Images size must be : 500px-700px)</h5>
-            </div>
             <div class="card-body">
+<p class="card-hint"><?= __('Recommended picture size: 500 × 700 px') ?></p>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Image</th>
-                            <th>Title (EN)</th>
-                            <th>Title (TM)</th>
-                            <th>Title (RU)</th>
-                            <th>Brand</th>
-                            <th>Actions</th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Title (TM)') ?></th>
+                            <th><?= __('Title (RU)') ?></th>
+                            <th><?= __('Brand') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -166,13 +164,13 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                                     data-image="<?php echo $service['image']; ?>"
                                     data-brand="<?php echo htmlspecialchars($service['service_brand'] ?? ''); ?>"
                                     >
-                                        Edit
+                                        <?= __('Edit') ?>
                                     </a>
                                                 <a href="index.php?module=service_images&service_id=<?php echo $service['id']; ?>" 
                                     class="btn btn-sm btn-primary ms-2">
-                                    Images (<?php echo isset($imageCounts[$service['id']]) ? (int)$imageCounts[$service['id']] : 0; ?>)
+                                    <?= __('Pictures') ?> (<?php echo isset($imageCounts[$service['id']]) ? (int)$imageCounts[$service['id']] : 0; ?>)
                                 </a>
-                                    <a href="?delete=<?php echo $service['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this service?');">Delete</a>
+                                    <a href="index.php?module=services&delete=<?php echo $service['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this service?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -182,45 +180,45 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
         </div>
         <!-- Add Service Modal -->
         <div class="modal fade" id="addServiceModal" tabindex="-1" aria-labelledby="addServiceModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addServiceModalLabel">Add New Service</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addServiceModalLabel"><?= __('Add service') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label for="title_en" class="form-label">Title (English)</label>
+                    <label for="title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="title_en" name="title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="title_tm" name="title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_ru" class="form-label">Title (Русский)</label>
+                    <label for="title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="title_ru" name="title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="description_en" class="form-label">Description (English)</label>
+                    <label for="description_en" class="form-label"><?= __('Description (English)') ?></label>
                     <textarea class="form-control" id="description_en" name="description_en" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_tm" class="form-label">Description (Türkmençe)</label>
+                    <label for="description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                     <textarea class="form-control" id="description_tm" name="description_tm" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_ru" class="form-label">Description (Русский)</label>
+                    <label for="description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                     <textarea class="form-control" id="description_ru" name="description_ru" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="image" class="form-label">Image</label>
+                    <label for="image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="image" name="image" required>
                 </div>
                 <div class="mb-3">
-                    <label for="service_brand" class="form-label">Brand Logo</label>
+                    <label for="service_brand" class="form-label"><?= __('Brand Logo') ?></label>
                     <select class="form-select" id="service_brand" name="service_brand">
-                        <option value="">Default (Vision)</option>
+                        <option value=""><?= __('Default (Vision)') ?></option>
                         <option value="media">Bent Media</option>
                         <option value="tech">Bent Tech</option>
                         <option value="vision">Bent Vision</option>
@@ -228,8 +226,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_service" class="btn btn-primary">Add Service</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_service" class="btn btn-primary"><?= __('Add service') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -237,48 +235,48 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
         <!-- Edit Service Modal -->
         <div class="modal fade" id="editServiceModal" tabindex="-1" aria-labelledby="editServiceModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <form method="POST" enctype="multipart/form-data" class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="editServiceModalLabel">Edit Service</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h5 class="modal-title" id="editServiceModalLabel"><?= __('Edit service') ?></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="service_id" id="edit_service_id">
                     <div class="mb-3">
-                        <label for="edit_title_en" class="form-label">Title (English)</label>
+                        <label for="edit_title_en" class="form-label"><?= __('Title (English)') ?></label>
                         <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_title_tm" class="form-label">Title (Türkmençe)</label>
+                        <label for="edit_title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                         <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm" required>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_title_ru" class="form-label">Title (Русский)</label>
+                        <label for="edit_title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                         <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru" required>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_description_en" class="form-label">Description (English)</label>
+                        <label for="edit_description_en" class="form-label"><?= __('Description (English)') ?></label>
                         <textarea class="form-control" id="edit_description_en" name="edit_description_en" rows="3" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_description_tm" class="form-label">Description (Türkmençe)</label>
+                        <label for="edit_description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                         <textarea class="form-control" id="edit_description_tm" name="edit_description_tm" rows="3" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_description_ru" class="form-label">Description (Русский)</label>
+                        <label for="edit_description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                         <textarea class="form-control" id="edit_description_ru" name="edit_description_ru" rows="3" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="edit_image" class="form-label">Image</label>
+                        <label for="edit_image" class="form-label"><?= __('Image') ?></label>
                         <input type="file" class="form-control" id="edit_image" name="edit_image">
                         <img id="edit_image_preview" src="" style="max-width:80px;max-height:40px;" class="mt-2">
                         <input type="hidden" name="old_image" id="edit_old_image">
                     </div>
                     <div class="mb-3">
-                        <label for="edit_service_brand" class="form-label">Brand Logo</label>
+                        <label for="edit_service_brand" class="form-label"><?= __('Brand Logo') ?></label>
                         <select class="form-select" id="edit_service_brand" name="edit_service_brand">
-                            <option value="">Default (Vision)</option>
+                            <option value=""><?= __('Default (Vision)') ?></option>
                             <option value="media">Bent Media</option>
                             <option value="tech">Bent Tech</option>
                             <option value="vision">Bent Vision</option>
@@ -286,8 +284,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" name="edit_service" class="btn btn-primary">Update Service</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" name="edit_service" class="btn btn-primary"><?= __('Save changes') ?></button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
                 </div>
                 </form>
             </div>
@@ -299,7 +297,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
             if (alert) {
                 setTimeout(function() {
                     alert.style.display = 'none';
-                }, 3000);
+                }, 8000);
             }
 
             var editModal = document.getElementById('editServiceModal');

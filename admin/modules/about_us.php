@@ -56,8 +56,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $success
-        ? "<div class='alert alert-success'>All languages updated successfully.</div>"
-        : "<div class='alert alert-danger'>Error updating records.</div>";
+        ? "<div class='alert alert-success'>" . __('All languages updated successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating records.') . "</div>";
 }
 
 // Mevcut verileri çek
@@ -76,40 +76,37 @@ $image2 = $first['image2'] ?? '';
     <div class="col-12">
         <?php echo $message; ?>
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">About Us Management (All Languages)</h5>
-            </div>
             <div class="card-body">
                 <form method="POST" enctype="multipart/form-data">
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label">Image 1 (Images size must be : 500px-700px)</label>
+                            <label class="form-label"><?= __('Image 1 (500 × 700 px)') ?></label>
                             <input type="file" class="form-control" name="image1">
                             <?php if (!empty($image1)): ?>
-                                <img src="./uploads/<?php echo htmlspecialchars($image1); ?>" alt="Image 1" style="max-width:100px;max-height:100px;">
+                                <img src="./uploads/<?php echo htmlspecialchars($image1); ?>" alt="<?= __('Image 1') ?>" style="max-width:100px;max-height:100px;">
                             <?php endif; ?>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Image 2 (Images size must be : 500px-700px)</label>
+                            <label class="form-label"><?= __('Image 2 (500 × 700 px)') ?></label>
                             <input type="file" class="form-control" name="image2">
                             <?php if (!empty($image2)): ?>
-                                <img src="./uploads/<?php echo htmlspecialchars($image2); ?>" alt="Image 2" style="max-width:100px;max-height:100px;">
+                                <img src="./uploads/<?php echo htmlspecialchars($image2); ?>" alt="<?= __('Image 2') ?>" style="max-width:100px;max-height:100px;">
                             <?php endif; ?>
                         </div>
                     </div>
                     <?php foreach (['en'=>'English', 'tm'=>'Türkmençe', 'ru'=>'Русский'] as $lang => $label): ?>
                         <div class="mb-3 border-bottom pb-2">
                             <h6><?php echo $label; ?> (<?php echo strtoupper($lang); ?>)</h6>
-                            <label for="title_<?php echo $lang; ?>" class="form-label">Title</label>
+                            <label for="title_<?php echo $lang; ?>" class="form-label"><?= __('Title') ?></label>
                             <input type="text" class="form-control mb-2" id="title_<?php echo $lang; ?>" name="title_<?php echo $lang; ?>"
                                    value="<?php echo htmlspecialchars($about_us[$lang]['title'] ?? ''); ?>" required>
-                            <label for="description_<?php echo $lang; ?>" class="form-label">Description</label>
+                            <label for="description_<?php echo $lang; ?>" class="form-label"><?= __('Description') ?></label>
                             <textarea class="form-control" id="description_<?php echo $lang; ?>" name="description_<?php echo $lang; ?>" rows="10" required><?php echo htmlspecialchars($about_us[$lang]['description'] ?? ''); ?></textarea>
-                            <label for="short_description_<?php echo $lang; ?>" class="form-label">Short Description</label>
+                            <label for="short_description_<?php echo $lang; ?>" class="form-label"><?= __('Short Description') ?></label>
                             <textarea class="form-control" id="short_description_<?php echo $lang; ?>" name="short_description_<?php echo $lang; ?>" rows="3" required><?php echo htmlspecialchars($about_us[$lang]['short_description'] ?? ''); ?></textarea>
                         </div>
                     <?php endforeach; ?>
-                    <button type="submit" class="btn btn-primary">Save All</button>
+                    <button type="submit" class="btn btn-primary"><?= __('Save All') ?></button>
                 </form>
             </div>
         </div>

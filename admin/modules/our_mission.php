@@ -45,7 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($_FILES['images']['error'][$key] == UPLOAD_ERR_OK) {
                 if (!is_dir($target_dir_abs)) { @mkdir($target_dir_abs, 0755, true); }
                 if (!is_writable($target_dir_abs)) {
-                    $message = "<div class='alert alert-danger'>Upload directory is not writable: " . htmlspecialchars($target_dir_abs) . "</div>";
+                    $message = "<div class='alert alert-danger'>" . __('Upload directory is not writable:') . " " . htmlspecialchars($target_dir_abs) . "</div>";
                     continue;
                 }
                 $filename = uniqid() . "_" . basename($name);
@@ -54,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 if (@move_uploaded_file($_FILES['images']['tmp_name'][$key], $target_file_abs)) {
                     $uploaded_images[] = $target_file_rel; // store relative in DB
                 } else {
-                    $message = "<div class='alert alert-danger'>Failed to move uploaded file. Check permissions.</div>";
+                    $message = "<div class='alert alert-danger'>" . __('Failed to move uploaded file. Check permissions.') . "</div>";
                 }
             }
         }
@@ -82,8 +82,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $success
-        ? "<div class='alert alert-success'>Our Mission updated successfully.</div>"
-        : "<div class='alert alert-danger'>Error updating records.</div>";
+        ? "<div class='alert alert-success'>" . __('Our Mission updated successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating records.') . "</div>";
 }
 
 // Yeniden verileri çek
@@ -99,20 +99,17 @@ $images = $our_mission['en']['images'] ?? '';
     <div class="col-12">
         <?php echo $message; ?>
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Our Mission Management (Description: All Languages, Images: Common)</h5>
-            </div>
             <div class="card-body">
                 <form method="POST" enctype="multipart/form-data">
                     <?php foreach (['en'=>'English', 'tm'=>'Türkmençe', 'ru'=>'Русский'] as $lang => $label): ?>
                         <div class="mb-3 border-bottom pb-2">
                             <h6><?php echo $label; ?> (<?php echo strtoupper($lang); ?>)</h6>
-                            <label for="description_<?php echo $lang; ?>" class="form-label">Description</label>
+                            <label for="description_<?php echo $lang; ?>" class="form-label"><?= __('Description') ?></label>
                             <textarea class="form-control mb-2" id="description_<?php echo $lang; ?>" name="description_<?php echo $lang; ?>" rows="4" required><?php echo htmlspecialchars($our_mission[$lang]['description'] ?? ''); ?></textarea>
                         </div>
                     <?php endforeach; ?>
                     <div class="mb-3 border-bottom pb-2">
-                        <label for="images" class="form-label">Images (Common)</label>
+                        <label for="images" class="form-label"><?= __('Images (Common)') ?></label>
                         <input type="file" class="form-control mb-2" id="images" name="images[]" multiple>
                         <?php if (!empty($images)): ?>
                             <div class="mt-2">
@@ -123,7 +120,7 @@ $images = $our_mission['en']['images'] ?? '';
                             </div>
                         <?php endif; ?>
                     </div>
-                    <button type="submit" class="btn btn-primary">Save All</button>
+                    <button type="submit" class="btn btn-primary"><?= __('Save All') ?></button>
                 </form>
             </div>
         </div>

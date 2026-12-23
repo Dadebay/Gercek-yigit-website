@@ -13,15 +13,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_partner'])) {
     if (isset($_FILES["image"]) && $_FILES["image"]["error"] == UPLOAD_ERR_OK) {
         $allowed = ['jpg','jpeg','png','gif','webp'];
         $saved = save_uploaded_file($_FILES["image"], $target_dir, $allowed, 5*1024*1024);
-        if ($saved) { $image = $saved; }
+        if ($saved) {
+            $image = image_to_webp($saved);
+            if ($image !== $saved) unlink($saved);
+        }
     }
 
     $stmt = $pdo->prepare("INSERT INTO our_partners (title_en, title_tm, title_ru, image) VALUES (?, ?, ?, ?)");
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $image]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Partner added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding partner.</div>";
+        ? "<div class='alert alert-success'>" . __('Certificate added.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding certificate.') . "</div>";
 }
 
 // Partner silme
@@ -30,8 +33,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM our_partners WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Partner deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting partner.</div>";
+        ? "<div class='alert alert-success'>" . __('Certificate deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting certificate.') . "</div>";
 }
 
 // Partner düzenleme
@@ -46,15 +49,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_partner'])) {
     if (isset($_FILES["edit_image"]) && $_FILES["edit_image"]["error"] == UPLOAD_ERR_OK) {
         $allowed = ['jpg','jpeg','png','gif','webp'];
         $saved = save_uploaded_file($_FILES["edit_image"], $target_dir, $allowed, 5*1024*1024);
-        if ($saved) { $image = $saved; }
+        if ($saved) {
+            $image = image_to_webp($saved);
+            if ($image !== $saved) unlink($saved);
+        }
     }
 
     $stmt = $pdo->prepare("UPDATE our_partners SET title_en=?, title_tm=?, title_ru=?, image=? WHERE id=?");
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $image, $id]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Partner updated.</div>"
-        : "<div class='alert alert-danger'>Error updating partner.</div>";
+        ? "<div class='alert alert-success'>" . __('Certificate updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating certificate.') . "</div>";
 }
 
 // Mevcut partnerleri çek
@@ -68,30 +74,28 @@ while ($row = $stmt->fetch()) {
 <div class="row">
     <div class="col-12">
         <?php if ($message): ?>
-            <div id="alert-message" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div id="alert-message" role="status">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
 
         <!-- Add Partner Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addPartnerModal">
-            Add Partner
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addPartnerModal">
+            <?= __('Add certificate') ?>
         </button>
 
         <!-- Partners List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Partners List (Images size must be : 400px-110px)</h5>
-            </div>
             <div class="card-body">
+<p class="card-hint"><?= __('Recommended picture size: 400 × 110 px') ?></p>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Image</th>
-                            <th>Title (EN)</th>
-                            <th>Title (TM)</th>
-                            <th>Title (RU)</th>
-                            <th>Actions</th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Title (TM)') ?></th>
+                            <th><?= __('Title (RU)') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -99,7 +103,7 @@ while ($row = $stmt->fetch()) {
                             <tr>
                                 <td>
                                     <?php if (!empty($partner['image'])): ?>
-                                        <img src="<?php echo $partner['image']; ?>" style="max-width:80px;max-height:40px;">
+                                        <img src="<?php echo htmlspecialchars(image_thumb($partner['image'])); ?>" loading="lazy" alt="">
                                     <?php endif; ?>
                                 </td>
                                 <td><?php echo htmlspecialchars($partner['title_en']); ?></td>
@@ -114,8 +118,8 @@ while ($row = $stmt->fetch()) {
                                        data-title-tm="<?php echo htmlspecialchars($partner['title_tm']); ?>"
                                        data-title-ru="<?php echo htmlspecialchars($partner['title_ru']); ?>"
                                        data-image="<?php echo $partner['image']; ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $partner['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this partner?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=our_partners&delete=<?php echo $partner['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this certificate?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -126,33 +130,33 @@ while ($row = $stmt->fetch()) {
 
         <!-- Add Partner Modal -->
         <div class="modal fade" id="addPartnerModal" tabindex="-1" aria-labelledby="addPartnerModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addPartnerModalLabel">Add New Partner</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addPartnerModalLabel"><?= __('Add certificate') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label for="title_en" class="form-label">Title (English)</label>
+                    <label for="title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="title_en" name="title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="title_tm" name="title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_ru" class="form-label">Title (Русский)</label>
+                    <label for="title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="title_ru" name="title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="image" class="form-label">Image</label>
+                    <label for="image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="image" name="image" required>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_partner" class="btn btn-primary">Add Partner</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_partner" class="btn btn-primary"><?= __('Add certificate') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -160,36 +164,36 @@ while ($row = $stmt->fetch()) {
 
       <!-- Edit Partner Modal -->
       <div class="modal fade" id="editPartnerModal" tabindex="-1" aria-labelledby="editPartnerModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editPartnerModalLabel">Edit Partner</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editPartnerModalLabel"><?= __('Edit certificate') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="partner_id" id="edit_partner_id">
                 <div class="mb-3">
-                    <label for="edit_title_en" class="form-label">Title (English)</label>
+                    <label for="edit_title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="edit_title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_ru" class="form-label">Title (Русский)</label>
+                    <label for="edit_title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_image" class="form-label">Image</label>
+                    <label for="edit_image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="edit_image" name="edit_image">
                     <img id="edit_image_preview" src="" style="max-width:80px;max-height:40px;" class="mt-2">
                     <input type="hidden" name="old_image" id="edit_old_image">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="edit_partner" class="btn btn-primary">Update Partner</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_partner" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -214,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

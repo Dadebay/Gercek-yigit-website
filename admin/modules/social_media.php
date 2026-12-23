@@ -28,9 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$twitter, $facebook, $youtube, $linkedin, $instagram]);
         }
         
-        $success = "Social media links updated successfully!";
+        $success = __('Social media links updated successfully!');
     } catch (PDOException $e) {
-        $error = "Error: " . $e->getMessage();
+        $error = __('Error:') . ' ' . $e->getMessage();
     }
 }
 
@@ -49,13 +49,10 @@ if (!$social) {
 }
 ?>
 
-<div class="container-fluid">
+<div>
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">Social Media Links</h3>
-                </div>
                 <div class="card-body">
                     <?php if ($success): ?>
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -75,92 +72,92 @@ if (!$social) {
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    <i class="fab fa-twitter text-info me-2"></i>Twitter URL
+                                    <i class="bi bi-twitter me-2"></i><?= __('Twitter URL') ?>
                                 </label>
                                 <input type="url" class="form-control" name="twitter" 
                                        value="<?php echo htmlspecialchars($social['twitter']); ?>" 
                                        placeholder="https://twitter.com/yourprofile">
-                                <small class="text-muted">Enter full URL including https://</small>
+                                <small class="text-muted"><?= __('Enter full URL including https://') ?></small>
                             </div>
                             
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    <i class="fab fa-facebook text-primary me-2"></i>Facebook URL
+                                    <i class="bi bi-facebook me-2"></i><?= __('Facebook URL') ?>
                                 </label>
                                 <input type="url" class="form-control" name="facebook" 
                                        value="<?php echo htmlspecialchars($social['facebook']); ?>" 
                                        placeholder="https://facebook.com/yourpage">
-                                <small class="text-muted">Enter full URL including https://</small>
+                                <small class="text-muted"><?= __('Enter full URL including https://') ?></small>
                             </div>
                             
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    <i class="fab fa-youtube text-danger me-2"></i>YouTube URL
+                                    <i class="bi bi-youtube me-2"></i><?= __('YouTube URL') ?>
                                 </label>
                                 <input type="url" class="form-control" name="youtube" 
                                        value="<?php echo htmlspecialchars($social['youtube']); ?>" 
                                        placeholder="https://youtube.com/yourchannel">
-                                <small class="text-muted">Enter full URL including https://</small>
+                                <small class="text-muted"><?= __('Enter full URL including https://') ?></small>
                             </div>
                             
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    <i class="fab fa-linkedin text-primary me-2"></i>LinkedIn URL
+                                    <i class="bi bi-linkedin me-2"></i><?= __('LinkedIn URL') ?>
                                 </label>
                                 <input type="url" class="form-control" name="linkedin" 
                                        value="<?php echo htmlspecialchars($social['linkedin']); ?>" 
                                        placeholder="https://linkedin.com/in/yourprofile">
-                                <small class="text-muted">Enter full URL including https://</small>
+                                <small class="text-muted"><?= __('Enter full URL including https://') ?></small>
                             </div>
                             
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    <i class="fab fa-instagram text-danger me-2"></i>Instagram URL
+                                    <i class="bi bi-instagram me-2"></i><?= __('Instagram URL') ?>
                                 </label>
                                 <input type="url" class="form-control" name="instagram" 
                                        value="<?php echo htmlspecialchars($social['instagram']); ?>" 
                                        placeholder="https://instagram.com/yourprofile">
-                                <small class="text-muted">Enter full URL including https://</small>
+                                <small class="text-muted"><?= __('Enter full URL including https://') ?></small>
                             </div>
                         </div>
                         
                         <div class="mt-4">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-save me-2"></i>Save Social Media Links
+                                <i class="bi bi-save me-2"></i><?= __('Save Social Media Links') ?>
                             </button>
                         </div>
                     </form>
                     
-                    <div class="mt-4 p-3 bg-light rounded">
-                        <h5 class="mb-3">Preview:</h5>
+                    <div class="mt-4 p-3 rounded border">
+                        <h5 class="mb-3"><?= __('Preview:') ?></h5>
                         <div class="d-flex gap-2">
                             <?php if (!empty($social['twitter'])): ?>
                                 <a href="<?php echo htmlspecialchars($social['twitter']); ?>" target="_blank" class="btn btn-outline-info">
-                                    <i class="fab fa-twitter"></i>
+                                    <i class="bi bi-twitter"></i>
                                 </a>
                             <?php endif; ?>
                             
                             <?php if (!empty($social['facebook'])): ?>
                                 <a href="<?php echo htmlspecialchars($social['facebook']); ?>" target="_blank" class="btn btn-outline-primary">
-                                    <i class="fab fa-facebook-f"></i>
+                                    <i class="bi bi-facebook"></i>
                                 </a>
                             <?php endif; ?>
                             
                             <?php if (!empty($social['youtube'])): ?>
                                 <a href="<?php echo htmlspecialchars($social['youtube']); ?>" target="_blank" class="btn btn-outline-danger">
-                                    <i class="fab fa-youtube"></i>
+                                    <i class="bi bi-youtube"></i>
                                 </a>
                             <?php endif; ?>
                             
                             <?php if (!empty($social['linkedin'])): ?>
                                 <a href="<?php echo htmlspecialchars($social['linkedin']); ?>" target="_blank" class="btn btn-outline-primary">
-                                    <i class="fab fa-linkedin-in"></i>
+                                    <i class="bi bi-linkedin"></i>
                                 </a>
                             <?php endif; ?>
                             
                             <?php if (!empty($social['instagram'])): ?>
                                 <a href="<?php echo htmlspecialchars($social['instagram']); ?>" target="_blank" class="btn btn-outline-danger">
-                                    <i class="fab fa-instagram"></i>
+                                    <i class="bi bi-instagram"></i>
                                 </a>
                             <?php endif; ?>
                         </div>

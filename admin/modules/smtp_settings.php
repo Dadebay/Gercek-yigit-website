@@ -52,8 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $result
-        ? "<div class='alert alert-success'>SMTP settings saved successfully.</div>"
-        : "<div class='alert alert-danger'>Error saving settings.</div>";
+        ? "<div class='alert alert-success'>" . __('SMTP settings saved successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error saving settings.') . "</div>";
     
     // Verileri tekrar çek
     $stmt = $pdo->query("SELECT * FROM smtp_settings LIMIT 1");
@@ -70,38 +70,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php endif; ?>
 
         <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h5 class="card-title mb-0"><i class="bi bi-envelope-at"></i> SMTP Email Settings</h5>
-            </div>
             <div class="card-body">
                 <!-- Quick Setup Buttons -->
                 <div class="row mb-4">
-                    <!-- <div class="col-md-6">
-                        <div class="card border-success">
-                            <div class="card-body">
-                                <h6 class="card-title text-success"><i class="bi bi-google"></i> Gmail SMTP (Recommended for Testing)</h6>
-                                <button type="button" class="btn btn-success btn-sm w-100" onclick="setGmailSettings()">
-                                    <i class="bi bi-lightning-fill"></i> Quick Setup Gmail
-                                </button>
-                                <small class="text-muted d-block mt-2">
-                                    <strong>Step 1:</strong> <a href="https://myaccount.google.com/apppasswords" target="_blank">Get Gmail App Password</a><br>
-                                    <strong>Step 2:</strong> Click "Quick Setup Gmail" button<br>
-                                    <strong>Step 3:</strong> Enter your Gmail & App Password below
-                                </small>
-                            </div>
-                        </div>
-                    </div> -->
                     <div class="col-md-12">
-                        <div class="card border-primary">
+                        <div class="card ">
                             <div class="card-body">
-                                <h6 class="card-title text-primary"><i class="bi bi-envelope"></i> Sanly TM (mail.sanly.tm)</h6>
-                                <!-- <button type="button" class="btn btn-primary btn-sm w-100" onclick="setYandexSettings()">
-                                    <i class="bi bi-lightning-fill"></i> Quick Setup Yandex
-                                </button> -->
+                                <h6 class="card-title text-primary"><i class="bi bi-envelope"></i> Sanly TM</h6>
                                 <small class="text-muted d-block mt-2">
-                                    <strong>Recommended:</strong> Host: <code>mail.sanly.tm</code> · Port: <code>465</code> · Encryption: <code>SSL</code><br>
-                                    <strong>Alternative:</strong> Port: <code>587</code> · Encryption: <code>TLS</code><br>
-                                    <!-- <strong>Step 3:</strong> Click "Quick Setup Yandex" button -->
+                                    <strong><?= __('Recommended:') ?></strong> <?= __('Host:') ?> <code>smtp.sanly.tm</code> <?= __('· Port:') ?> <code>465</code> <?= __('· Encryption:') ?> <code>SSL</code><br>
+                                    <strong><?= __('Alternative:') ?></strong> <?= __('Port:') ?> <code>587</code> <?= __('· Encryption:') ?> <code>TLS</code><br>
                                 </small>
                             </div>
                         </div>
@@ -111,21 +89,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <form method="POST">
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="smtp_host" class="form-label">SMTP Host <span class="text-danger">*</span></label>
+                            <label for="smtp_host" class="form-label"><?= __('SMTP Host') ?> <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="smtp_host" name="smtp_host" 
                                    value="<?php echo htmlspecialchars($smtp['smtp_host']); ?>" required>
-                            <small class="text-muted">Example: smtp.gmail.com</small>
+                            <small class="text-muted"><?= __('Example: smtp.gmail.com') ?></small>
                         </div>
                         
                         <div class="col-md-3 mb-3">
-                            <label for="smtp_port" class="form-label">SMTP Port <span class="text-danger">*</span></label>
+                            <label for="smtp_port" class="form-label"><?= __('SMTP Port') ?> <span class="text-danger">*</span></label>
                             <input type="number" class="form-control" id="smtp_port" name="smtp_port" 
                                    value="<?php echo htmlspecialchars($smtp['smtp_port']); ?>" required>
-                            <small class="text-muted">587 (TLS) or 465 (SSL)</small>
+                            <small class="text-muted"><?= __('587 (TLS) or 465 (SSL)') ?></small>
                         </div>
                         
                         <div class="col-md-3 mb-3">
-                            <label for="smtp_encryption" class="form-label">Encryption <span class="text-danger">*</span></label>
+                            <label for="smtp_encryption" class="form-label"><?= __('Encryption') ?> <span class="text-danger">*</span></label>
                             <select class="form-select" id="smtp_encryption" name="smtp_encryption" required>
                                 <option value="tls" <?php echo $smtp['smtp_encryption'] === 'tls' ? 'selected' : ''; ?>>TLS</option>
                                 <option value="ssl" <?php echo $smtp['smtp_encryption'] === 'ssl' ? 'selected' : ''; ?>>SSL</option>
@@ -135,17 +113,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="smtp_username" class="form-label">SMTP Username (Email) <span class="text-danger">*</span></label>
+                            <label for="smtp_username" class="form-label"><?= __('SMTP Username (Email)') ?> <span class="text-danger">*</span></label>
                             <input type="email" class="form-control" id="smtp_username" name="smtp_username" 
                                    value="<?php echo htmlspecialchars($smtp['smtp_username']); ?>" required>
-                            <small class="text-muted">Your email address</small>
+                            <small class="text-muted"><?= __('Your email address') ?></small>
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="smtp_password" class="form-label">SMTP Password <span class="text-danger">*</span></label>
+                            <label for="smtp_password" class="form-label"><?= __('SMTP Password') ?> <span class="text-danger">*</span></label>
                             <input type="password" class="form-control" id="smtp_password" name="smtp_password" 
                                    value="<?php echo htmlspecialchars($smtp['smtp_password']); ?>" required>
-                            <small class="text-muted">For Gmail: Use App Password, not your Gmail password</small>
+                            <small class="text-muted"><?= __('For Gmail: Use App Password, not your Gmail password') ?></small>
                         </div>
                     </div>
 
@@ -153,35 +131,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="from_email" class="form-label">From Email <span class="text-danger">*</span></label>
+                            <label for="from_email" class="form-label"><?= __('From Email') ?> <span class="text-danger">*</span></label>
                             <input type="email" class="form-control" id="from_email" name="from_email" 
                                    value="<?php echo htmlspecialchars($smtp['from_email']); ?>" required>
-                            <small class="text-muted">Email address shown as sender</small>
+                            <small class="text-muted"><?= __('Email address shown as sender') ?></small>
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="from_name" class="form-label">From Name <span class="text-danger">*</span></label>
+                            <label for="from_name" class="form-label"><?= __('From Name') ?> <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="from_name" name="from_name" 
                                    value="<?php echo htmlspecialchars($smtp['from_name']); ?>" required>
-                            <small class="text-muted">Name shown as sender</small>
+                            <small class="text-muted"><?= __('Name shown as sender') ?></small>
                         </div>
                     </div>
 
                     <hr>
 
-                    <h6 class="mb-3"><i class="bi bi-people-fill"></i> CC Email Addresses (Optional)</h6>
-                    <p class="text-muted small mb-3">Add up to 5 email addresses to receive copies of all messages sent from contact forms.</p>
+                    <h6 class="mb-3"><i class="bi bi-people-fill"></i> <?= __('CC Email Addresses (Optional)') ?></h6>
+                    <p class="text-muted small mb-3"><?= __('Add up to 5 email addresses to receive copies of all messages sent from contact forms.') ?></p>
                     
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="cc_email_1" class="form-label">CC Email 1</label>
+                            <label for="cc_email_1" class="form-label"><?= __('CC Email 1') ?></label>
                             <input type="email" class="form-control" id="cc_email_1" name="cc_email_1" 
                                    value="<?php echo htmlspecialchars($smtp['cc_email_1'] ?? ''); ?>" 
                                    placeholder="example1@company.com">
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="cc_email_2" class="form-label">CC Email 2</label>
+                            <label for="cc_email_2" class="form-label"><?= __('CC Email 2') ?></label>
                             <input type="email" class="form-control" id="cc_email_2" name="cc_email_2" 
                                    value="<?php echo htmlspecialchars($smtp['cc_email_2'] ?? ''); ?>" 
                                    placeholder="example2@company.com">
@@ -190,14 +168,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="cc_email_3" class="form-label">CC Email 3</label>
+                            <label for="cc_email_3" class="form-label"><?= __('CC Email 3') ?></label>
                             <input type="email" class="form-control" id="cc_email_3" name="cc_email_3" 
                                    value="<?php echo htmlspecialchars($smtp['cc_email_3'] ?? ''); ?>" 
                                    placeholder="example3@company.com">
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="cc_email_4" class="form-label">CC Email 4</label>
+                            <label for="cc_email_4" class="form-label"><?= __('CC Email 4') ?></label>
                             <input type="email" class="form-control" id="cc_email_4" name="cc_email_4" 
                                    value="<?php echo htmlspecialchars($smtp['cc_email_4'] ?? ''); ?>" 
                                    placeholder="example4@company.com">
@@ -206,7 +184,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="cc_email_5" class="form-label">CC Email 5</label>
+                            <label for="cc_email_5" class="form-label"><?= __('CC Email 5') ?></label>
                             <input type="email" class="form-control" id="cc_email_5" name="cc_email_5" 
                                    value="<?php echo htmlspecialchars($smtp['cc_email_5'] ?? ''); ?>" 
                                    placeholder="example5@company.com">
@@ -217,13 +195,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <input type="checkbox" class="form-check-input" id="is_active" name="is_active" 
                                <?php echo $smtp['is_active'] ? 'checked' : ''; ?>>
                         <label class="form-check-label" for="is_active">
-                            <strong>Enable SMTP Email Sending</strong>
+                            <strong><?= __('Enable SMTP Email Sending') ?></strong>
                         </label>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <button type="submit" class="btn btn-primary btn-lg px-5">
-                            <i class="bi bi-save"></i> Save SMTP Settings
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary ">
+                            <i class="bi bi-save"></i> <?= __('Save SMTP Settings') ?>
                         </button>
                     </div>
                 </form>
@@ -232,16 +210,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <!-- Test Email Section -->
         <div class="card mt-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="card-title mb-0"><i class="bi bi-envelope-check"></i> Test Email Configuration</h5>
-            </div>
             <div class="card-body">
-                <p>Send a test email to <strong><?php echo htmlspecialchars($smtp['from_email'] ?: ($smtp['smtp_username'] ?? 'info@gercekyigit.com.tm')); ?></strong> to verify your SMTP settings are working.</p>
+                <h2 class="card-title mb-2"><?= __('Test') ?></h2>
+                <p><?= __('Send a test email to') ?> <strong><?php echo htmlspecialchars($smtp['from_email'] ?: ($smtp['smtp_username'] ?? 'info@gercekyigit.com.tm')); ?></strong> <?= __('to verify your SMTP settings are working.') ?></p>
                 <div id="test-result"></div>
                 <form id="testEmailForm">
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-success btn-lg px-5" id="testBtn">
-                            <i class="bi bi-send"></i> Send Test Email
+                    <div>
+                        <button type="submit" class="btn btn-success " id="testBtn">
+                            <i class="bi bi-send"></i> <?= __('Send Test Email') ?>
                         </button>
                     </div>
                 </form>
@@ -270,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const resultDiv = document.getElementById('test-result');
             
             testBtn.disabled = true;
-            testBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+            testBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> <?= __('Sending...') ?>';
             
             const toEmail = encodeURIComponent('<?php echo htmlspecialchars($smtp['from_email'] ?: ($smtp['smtp_username'] ?? 'info@gercekyigit.com.tm')); ?>');
             fetch('test_smtp.php', {
@@ -287,12 +263,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     resultDiv.innerHTML = '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> <pre style="white-space: pre-wrap; word-wrap: break-word;">' + data.message + '</pre></div>';
                 }
                 testBtn.disabled = false;
-                testBtn.innerHTML = '<i class="bi bi-send"></i> Send Test Email';
+                testBtn.innerHTML = '<i class="bi bi-send"></i> <?= __('Send Test Email') ?>';
             })
             .catch(error => {
-                resultDiv.innerHTML = '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> Error: ' + error + '</div>';
+                resultDiv.innerHTML = '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> <?= __('Error:') ?> ' + error + '</div>';
                 testBtn.disabled = false;
-                testBtn.innerHTML = '<i class="bi bi-send"></i> Send Test Email';
+                testBtn.innerHTML = '<i class="bi bi-send"></i> <?= __('Send Test Email') ?>';
             });
         });
     }

@@ -128,8 +128,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $success
-        ? "<div class='alert alert-success'>All company infos updated successfully.</div>"
-        : "<div class='alert alert-danger'>Error updating records.</div>";
+        ? "<div class='alert alert-success'>" . __('All company infos updated successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating records.') . "</div>";
 }
 
 // Mevcut verileri çek
@@ -146,77 +146,70 @@ $common = $stmt->fetch() ?: ['phone'=>'', 'phone1'=>'', 'phone2'=>'', 'email'=>'
 <div class="row">
     <div class="col-12">
         <?php if ($message): ?>
-            <div id="alert-message" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div id="alert-message" role="status">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Company Infos Management (All Languages)</h5>
-            </div>
             <div class="card-body">
                 <form method="POST" enctype="multipart/form-data">
                     <?php foreach (['en'=>'English', 'tm'=>'Türkmençe', 'ru'=>'Русский'] as $lang => $label): ?>
                         <div class="mb-3 border-bottom pb-2">
                             <h6><?php echo $label; ?> (<?php echo strtoupper($lang); ?>)</h6>
-                            <label for="name_<?php echo $lang; ?>" class="form-label">Company Name</label>
+                            <label for="name_<?php echo $lang; ?>" class="form-label"><?= __('Company Name') ?></label>
                             <input type="text" class="form-control mb-2" id="name_<?php echo $lang; ?>" name="name_<?php echo $lang; ?>"
                                    value="<?php echo htmlspecialchars($company_infos[$lang]['name'] ?? ''); ?>" required>
-                            <label for="address_<?php echo $lang; ?>" class="form-label">Address</label>
+                            <label for="address_<?php echo $lang; ?>" class="form-label"><?= __('Address') ?></label>
                             <textarea class="form-control mb-2" id="address_<?php echo $lang; ?>" name="address_<?php echo $lang; ?>" rows="3" required><?php echo htmlspecialchars($company_infos[$lang]['address'] ?? ''); ?></textarea>
                             
-                            <label for="meta_keywords_<?php echo $lang; ?>" class="form-label">Meta Keywords</label>
+                            <label for="meta_keywords_<?php echo $lang; ?>" class="form-label"><?= __('Meta Keywords') ?></label>
                             <textarea class="form-control mb-2" id="meta_keywords_<?php echo $lang; ?>" name="meta_keywords_<?php echo $lang; ?>" rows="2"><?php echo htmlspecialchars($company_infos[$lang]['meta_keywords'] ?? ''); ?></textarea>
                             
-                            <label for="meta_description_<?php echo $lang; ?>" class="form-label">Meta Description</label>
+                            <label for="meta_description_<?php echo $lang; ?>" class="form-label"><?= __('Meta Description') ?></label>
                             <textarea class="form-control mb-2" id="meta_description_<?php echo $lang; ?>" name="meta_description_<?php echo $lang; ?>" rows="2"><?php echo htmlspecialchars($company_infos[$lang]['meta_description'] ?? ''); ?></textarea>
                         </div>
                     <?php endforeach; ?>
                     <div class="mb-3 border-bottom pb-2">
-                        <label for="phone" class="form-label">Phone</label>
+                        <label for="phone" class="form-label"><?= __('Phone') ?></label>
                         <input type="text" class="form-control mb-2" id="phone" name="phone" value="<?php echo htmlspecialchars($common['phone']); ?>" required>
-                        <label for="phone1" class="form-label">Phone 1</label>
+                        <label for="phone1" class="form-label"><?= __('Phone 1') ?></label>
                         <input type="text" class="form-control mb-2" id="phone1" name="phone1" value="<?php echo htmlspecialchars($common['phone1'] ?? ''); ?>" >
-                        <label for="phone2" class="form-label">Phone 2</label>
+                        <label for="phone2" class="form-label"><?= __('Phone 2') ?></label>
                         <input type="text" class="form-control mb-2" id="phone2" name="phone2" value="<?php echo htmlspecialchars($common['phone2'] ?? ''); ?>">
-                        <label for="email" class="form-label">Email</label>
+                        <label for="email" class="form-label"><?= __('Email') ?></label>
                         <input type="email" class="form-control mb-2" id="email" name="email" value="<?php echo htmlspecialchars($common['email']); ?>" required>
-                        <label for="email1" class="form-label">Email 1</label>
+                        <label for="email1" class="form-label"><?= __('Email 1') ?></label>
                         <input type="email" class="form-control mb-2" id="email1" name="email1" value="<?php echo htmlspecialchars($common['email1'] ?? ''); ?>" >
-                        <label for="email2" class="form-label">Email 2</label>
+                        <label for="email2" class="form-label"><?= __('Email 2') ?></label>
                         <input type="email" class="form-control mb-2" id="email2" name="email2" value="<?php echo htmlspecialchars($common['email2'] ?? ''); ?>">
-                        <br>
-                        <label for="logo_bent_media" class="form-label"><i class="bi bi-badge-tm text-danger"></i> Bent Media Logo</label>
+                        <label for="logo_bent_media" class="form-label"><?= __('Extra logo (Bent Media)') ?></label>
                         <input type="file" class="form-control mb-2" id="logo_bent_media" name="logo_bent_media">
                         <?php if (!empty($common['logo_bent_media'])): ?>
                             <img src="<?php echo $common['logo_bent_media']; ?>" style="max-width:150px;max-height:60px;" class="mt-2 border p-2">
                             <input type="hidden" name="old_logo_bent_media" value="<?php echo $common['logo_bent_media']; ?>">
                         <?php endif; ?>
-                        <br><br>
-                        <label for="logo_bent_tech" class="form-label"><i class="bi bi-gear text-primary"></i> Bent Tech Logo</label>
+                        <label for="logo_bent_tech" class="form-label"><?= __('Website logo') ?></label>
                         <input type="file" class="form-control mb-2" id="logo_bent_tech" name="logo_bent_tech">
                         <?php if (!empty($common['logo_bent_tech'])): ?>
                             <img src="<?php echo $common['logo_bent_tech']; ?>" style="max-width:150px;max-height:60px;" class="mt-2 border p-2">
                             <input type="hidden" name="old_logo_bent_tech" value="<?php echo $common['logo_bent_tech']; ?>">
                         <?php endif; ?>
-                        <br><br>
-                        <label for="logo_bent_vision" class="form-label"><i class="bi bi-camera-video text-success"></i> Bent Vision Logo</label>
+                        <label for="logo_bent_vision" class="form-label"><?= __('Extra logo (Bent Vision)') ?></label>
                         <input type="file" class="form-control mb-2" id="logo_bent_vision" name="logo_bent_vision">
                         <?php if (!empty($common['logo_bent_vision'])): ?>
                             <img src="<?php echo $common['logo_bent_vision']; ?>" style="max-width:150px;max-height:60px;" class="mt-2 border p-2">
                             <input type="hidden" name="old_logo_bent_vision" value="<?php echo $common['logo_bent_vision']; ?>">
                         <?php endif; ?>
-                        <br><br><br>
-                        <label for="download_pdf" class="form-label">Catalog PDF (Navbar Download Button)</label>
+                        <label for="download_pdf" class="form-label"><?= __('Catalog PDF (Navbar Download Button)') ?></label>
                         <input type="file" class="form-control mb-2" id="download_pdf" name="download_pdf" accept=".pdf">
                         <?php if (!empty($common['download_pdf'])): ?>
                             <div class="mt-2">
-                                <a href="<?php echo $common['download_pdf']; ?>" target="_blank" class="btn btn-sm btn-info"><i class="bi bi-file-pdf"></i> View Current PDF</a>
+                                <a href="<?php echo $common['download_pdf']; ?>" target="_blank" class="btn btn-sm btn-secondary"><i class="bi bi-file-pdf"></i> <?= __('View Current PDF') ?></a>
                                 <input type="hidden" name="old_download_pdf" value="<?php echo $common['download_pdf']; ?>">
                             </div>
                         <?php endif; ?>
                     </div>
-                    <button type="submit" class="btn btn-primary">Save All</button>
+                    <button type="submit" class="btn btn-primary"><?= __('Save All') ?></button>
                 </form>
             </div>
         </div>
@@ -228,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

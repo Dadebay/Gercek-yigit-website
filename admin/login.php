@@ -1,6 +1,9 @@
 <?php
-session_start();
-require_once 'includes/db.php';
+require_once 'includes/db.php'; // sets the session cookie options, so it comes before session_start()
+if (session_status() == PHP_SESSION_NONE) session_start();
+require_once 'includes/functions.php';
+require_once 'includes/i18n.php';
+panel_lang_switch('login.php');
 
 // If user is already logged in, redirect to the admin index page
 if (isset($_SESSION["user_id"])) {
@@ -15,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = trim($_POST['password']);
 
     if (empty($username) || empty($password)) {
-        $error = 'Username and password are required.';
+        $error = __('Username and password are required.');
     } else {
         // Login by username only
         $stmt = $pdo->prepare("SELECT id, username, password FROM users WHERE username = ? LIMIT 1");
@@ -30,52 +33,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: index.php");
             exit;
         } else {
-            $error = 'Invalid login credentials.';
+            $error = __('Invalid login credentials.');
         }
     }
 }
 ?>
+<?php
+$logo = $pdo->query("SELECT logo_bent_tech FROM company_info_common LIMIT 1")->fetchColumn();
+if (!$logo || !is_file(__DIR__ . '/' . $logo)) $logo = '';
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= panel_lang() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login</title>
+    <meta name="robots" content="noindex">
+    <title><?= __('Sign in') ?> | Gerçek Ýigit Admin</title>
+    <?php if ($logo): ?><link rel="icon" href="<?php echo htmlspecialchars($logo); ?>"><?php endif; ?>
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #f8f9fa;
-        }
-        .login-form {
-            width: 100%;
-            max-width: 400px;
-            padding: 15px;
-            margin: auto;
-        }
-    </style>
+    <link href="assets/css/admin.css?v=20261223c" rel="stylesheet">
 </head>
 <body>
-    <main class="login-form">
+<div class="login">
+    <main class="login-panel">
+        <nav class="login-lang" aria-label="<?= __('Panel language') ?>"><?php panel_lang_links('login.php'); ?></nav>
+        <?php if ($logo): ?><img src="<?php echo htmlspecialchars($logo); ?>" alt=""><?php endif; ?>
+        <h1>Gerçek Ýigit</h1>
+        <p class="text-muted mb-4"><?= __('Sign in to manage the website.') ?></p>
+        <?php if ($error): ?><div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($error); ?></div><?php endif; ?>
         <form action="login.php" method="post">
-            <h1 class="h3 mb-3 fw-normal text-center">Admin Panel Login</h1>
-            <?php if ($error): ?>
-                <div class="alert alert-danger"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <div class="form-floating mb-3">
-                <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
-                <label for="username">Username</label>
+            <div class="mb-3">
+                <label class="form-label" for="username"><?= __('Username') ?></label>
+                <input type="text" class="form-control" id="username" name="username" value="<?php echo htmlspecialchars($username ?? ''); ?>" autocomplete="username" autocapitalize="none" required <?php echo $error ? '' : 'autofocus'; ?>>
             </div>
-            <div class="form-floating mb-3">
-                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
-                <label for="password">Password</label>
+            <div class="mb-4">
+                <label class="form-label" for="password"><?= __('Password') ?></label>
+                <div class="password-field">
+                    <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required <?php echo $error ? 'autofocus' : ''; ?>>
+                    <button type="button" id="showPassword" aria-controls="password" hidden><?= __('Show') ?></button>
+                </div>
             </div>
-            <button class="w-100 btn btn-lg btn-primary" type="submit">Sign in</button>
+            <button class="btn btn-primary" type="submit"><?= __('Sign in') ?></button>
         </form>
     </main>
+    <div class="login-photo" aria-hidden="true"></div>
+</div>
+<script>
+const field = document.getElementById('password'), toggle = document.getElementById('showPassword');
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    toggle.textContent = show ? '<?= __('Hide') ?>' : '<?= __('Show') ?>';
+});
+</script>
 </body>
 </html>

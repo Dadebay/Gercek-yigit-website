@@ -58,3 +58,37 @@ function stats_record($pdo, $type, $page) {
         }
     } catch (Throwable $e) { error_log('Visitor statistics failed: ' . $e->getMessage()); }
 }
+
+// Visitors, page views and interactions of the last $days days, plus one chart value per day
+// (per month for long periods). Empty days stay visible.
+function stats_summary($pdo, $days) {
+    $start = stats_now()->modify('-' . ($days - 1) . ' days');
+    $since = $start->format('Y-m-d 00:00:00');
+    $total = $pdo->prepare("SELECT COUNT(DISTINCT visitor) visitors, COALESCE(SUM(type='view'),0) views, COALESCE(SUM(type<>'view'),0) actions FROM site_visits WHERE created_at>=?");
+    $total->execute([$since]);
+    $length = $days > 30 ? 7 : 10;
+    $found = $pdo->prepare("SELECT SUBSTR(created_at,1,$length) bucket, COUNT(DISTINCT visitor) visitors FROM site_visits WHERE created_at>=? GROUP BY bucket");
+    $found->execute([$since]);
+    $found = array_column($found->fetchAll(), 'visitors', 'bucket');
+    $chart = [];
+    for ($day = $start; $day <= stats_now(); $day = $day->modify('+1 day')) {
+        $bucket = substr($day->format('Y-m-d'), 0, $length);
+        $chart[$bucket] = (int)($found[$bucket] ?? 0);
+    }
+    return ['since' => $since, 'total' => $total->fetch(), 'chart' => $chart];
+}
+
+function stats_show_totals($total) {
+    echo '<dl class="stats">';
+    foreach (['Visitors' => 'visitors', 'Page views' => 'views', 'Interactions' => 'actions'] as $label => $key) {
+        echo '<div><dt>', __($label), '</dt><dd>', number_format((int)$total[$key]), '</dd></div>';
+    }
+    echo '</dl>';
+}
+
+function stats_show_chart($chart) {
+    $highest = max(1, ...array_values($chart));
+    echo '<div class="visit-chart" role="img" aria-label="', __('Visitors'), ', max. ', max($chart), '">';
+    foreach ($chart as $bucket => $value) echo '<div title="', $bucket, ': ', $value, '"><i style="height:', round($value / $highest * 100, 1), '%"></i></div>';
+    echo '</div><div class="d-flex justify-content-between small text-muted mt-1"><span>', array_key_first($chart), '</span><span>', array_key_last($chart), '</span></div>';
+}

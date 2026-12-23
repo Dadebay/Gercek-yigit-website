@@ -59,8 +59,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $success
-        ? "<div class='alert alert-success'>Our Vision updated successfully.</div>"
-        : "<div class='alert alert-danger'>Error updating records.</div>";
+        ? "<div class='alert alert-success'>" . __('Our Vision updated successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating records.') . "</div>";
 }
 
 // Yeniden verileri çek
@@ -76,20 +76,17 @@ $images = $our_vision['en']['images'] ?? '';
     <div class="col-12">
         <?php echo $message; ?>
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Our Vision Management (Description: All Languages, Images: Common)</h5>
-            </div>
             <div class="card-body">
                 <form method="POST" enctype="multipart/form-data">
                     <?php foreach (['en'=>'English', 'tm'=>'Türkmençe', 'ru'=>'Русский'] as $lang => $label): ?>
                         <div class="mb-3 border-bottom pb-2">
                             <h6><?php echo $label; ?> (<?php echo strtoupper($lang); ?>)</h6>
-                            <label for="description_<?php echo $lang; ?>" class="form-label">Description</label>
+                            <label for="description_<?php echo $lang; ?>" class="form-label"><?= __('Description') ?></label>
                             <textarea class="form-control mb-2" id="description_<?php echo $lang; ?>" name="description_<?php echo $lang; ?>" rows="4" required><?php echo htmlspecialchars($our_vision[$lang]['description'] ?? ''); ?></textarea>
                         </div>
                     <?php endforeach; ?>
                     <div class="mb-3 border-bottom pb-2">
-                        <label for="images" class="form-label">Images (Common)</label>
+                        <label for="images" class="form-label"><?= __('Images (Common)') ?></label>
                         <input type="file" class="form-control mb-2" id="images" name="images[]" multiple>
                         <?php if (!empty($images)): ?>
                             <div class="mt-2">
@@ -100,7 +97,7 @@ $images = $our_vision['en']['images'] ?? '';
                             </div>
                         <?php endif; ?>
                     </div>
-                    <button type="submit" class="btn btn-primary">Save All</button>
+                    <button type="submit" class="btn btn-primary"><?= __('Save All') ?></button>
                 </form>
             </div>
         </div>

@@ -5,7 +5,7 @@
 // Get service ID from query
 $service_id = isset($_GET['service_id']) ? intval($_GET['service_id']) : 0;
 if ($service_id <= 0) {
-    echo "<div class='alert alert-danger'>Invalid service ID. <a href='index.php?module=services'>Go back</a></div>";
+    echo "<div class='alert alert-danger'>" . __('Service not found.') . " <a href='index.php?module=services'>" . __('Back to Services') . "</a></div>";
     return;
 }
 
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_image'])) {
     }
     $stmt = $pdo->prepare("INSERT INTO service_images (service_id, image, title_en, title_tm, title_ru, description_en, description_tm, description_ru) VALUES (?,?,?,?,?,?,?,?)");
     $result = $stmt->execute([$service_id, $image_path, $title_en, $title_tm, $title_ru, $description_en, $description_tm, $description_ru]);
-    $message = $result ? "<div class='alert alert-success'>Image added.</div>" : "<div class='alert alert-danger'>Error adding image.</div>";
+    $message = $result ? "<div class='alert alert-success'>" . __('Image added.') . "</div>" : "<div class='alert alert-danger'>" . __('Error adding image.') . "</div>";
 }
 
   // Handle add multiple images
@@ -72,11 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_image'])) {
       }
     }
     if ($added > 0 && $errors === 0) {
-      $message = "<div class='alert alert-success'>Uploaded $added image(s) successfully.</div>";
+      $message = "<div class='alert alert-success'>" . __('Pictures uploaded:') . " $added</div>";
     } elseif ($added > 0 && $errors > 0) {
-      $message = "<div class='alert alert-warning'>Uploaded $added image(s), $errors failed.</div>";
+      $message = "<div class='alert alert-warning'>" . __('Pictures uploaded:') . " $added. " . __('Failed:') . " $errors</div>";
     } else {
-      $message = "<div class='alert alert-danger'>No images were uploaded.</div>";
+      $message = "<div class='alert alert-danger'>" . __('No images were uploaded.') . "</div>";
     }
   }
 
@@ -93,7 +93,7 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
   // Then delete DB row
   $stmt = $pdo->prepare("DELETE FROM service_images WHERE id=? AND service_id=?");
   $stmt->execute([$img_id, $service_id]);
-  $message = "<div class='alert alert-success'>Image deleted.</div>";
+  $message = "<div class='alert alert-success'>" . __('Image deleted.') . "</div>";
 }
 
 // Fetch service info
@@ -102,7 +102,7 @@ $stmt->execute([$service_id]);
 $service = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$service) {
-    echo "<div class='alert alert-danger'>Service not found.</div>";
+    echo "<div class='alert alert-danger'>" . __('Service not found.') . "</div>";
     return;
 }
 
@@ -117,25 +117,25 @@ $lang = $_SESSION['lang_code'] ?? 'en';
 <div class="row">
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2>Images for Service: <?= htmlspecialchars($service['title_' . $lang] ?? $service['title_en']) ?></h2>
-            <a href="index.php?module=services" class="btn btn-secondary">Back to Services</a>
+            <h2 class="h5 m-0"><?= htmlspecialchars($service['title_' . $lang] ?? $service['title_en']) ?></h2>
+            <a href="index.php?module=services" class="btn btn-secondary"><?= __('Back to Services') ?></a>
         </div>
 
         <?= $message ?? '' ?>
         
-        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addImageModal">Add Image</button>
-        <button class="btn btn-outline-primary mb-3 ms-2" data-bs-toggle="modal" data-bs-target="#addImagesModal">Add Multiple Images</button>
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addImageModal"><?= __('Add Image') ?></button>
+        <button class="btn btn-outline-primary mb-3" data-bs-toggle="modal" data-bs-target="#addImagesModal"><?= __('Add Multiple Images') ?></button>
         
         <div class="card">
             <div class="card-body">
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Image</th>
-                            <th>Title (EN)</th>
-                            <th>Title (TM)</th>
-                            <th>Title (RU)</th>
-                            <th>Actions</th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Title (TM)') ?></th>
+                            <th><?= __('Title (RU)') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -150,7 +150,7 @@ $lang = $_SESSION['lang_code'] ?? 'en';
                                 <td><?= htmlspecialchars($img['title_tm']) ?></td>
                                 <td><?= htmlspecialchars($img['title_ru']) ?></td>
                                 <td>
-                                    <a href="index.php?module=service_images&service_id=<?= $service_id ?>&delete=<?= $img['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete?');">Delete</a>
+                                    <a href="index.php?module=service_images&service_id=<?= $service_id ?>&delete=<?= $img['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this picture?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -163,45 +163,45 @@ $lang = $_SESSION['lang_code'] ?? 'en';
 
 <!-- Add Image Modal -->
 <div class="modal fade" id="addImageModal" tabindex="-1" aria-labelledby="addImageModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <form method="POST" enctype="multipart/form-data" class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addImageModalLabel">Add Image</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="addImageModalLabel"><?= __('Add Image') ?></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
       </div>
       <div class="modal-body">
         <div class="mb-3">
-          <label class="form-label">Image</label>
+          <label class="form-label"><?= __('Image') ?></label>
           <input type="file" name="image" class="form-control" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Title (EN)</label>
+          <label class="form-label"><?= __('Title (EN)') ?></label>
           <input type="text" name="title_en" class="form-control" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Title (TM)</label>
+          <label class="form-label"><?= __('Title (TM)') ?></label>
           <input type="text" name="title_tm" class="form-control" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Title (RU)</label>
+          <label class="form-label"><?= __('Title (RU)') ?></label>
           <input type="text" name="title_ru" class="form-control" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (EN)</label>
+          <label class="form-label"><?= __('Description (EN)') ?></label>
           <textarea name="description_en" class="form-control" rows="2" required></textarea>
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (TM)</label>
+          <label class="form-label"><?= __('Description (TM)') ?></label>
           <textarea name="description_tm" class="form-control" rows="2" required></textarea>
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (RU)</label>
+          <label class="form-label"><?= __('Description (RU)') ?></label>
           <textarea name="description_ru" class="form-control" rows="2" required></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="submit" name="add_image" class="btn btn-primary">Add</button>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" name="add_image" class="btn btn-primary"><?= __('Add') ?></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
       </div>
     </form>
   </div>
@@ -209,48 +209,48 @@ $lang = $_SESSION['lang_code'] ?? 'en';
 
 <!-- Add Multiple Images Modal -->
 <div class="modal fade" id="addImagesModal" tabindex="-1" aria-labelledby="addImagesModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <form method="POST" enctype="multipart/form-data" class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addImagesModalLabel">Add Multiple Images</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="addImagesModalLabel"><?= __('Add Multiple Images') ?></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
       </div>
       <div class="modal-body">
         <div class="mb-3">
-          <label class="form-label">Images</label>
+          <label class="form-label"><?= __('Images') ?></label>
           <input type="file" name="images[]" class="form-control" multiple required>
-          <small class="text-muted">You can select multiple image files.</small>
+          <small class="text-muted"><?= __('You can select multiple image files.') ?></small>
         </div>
         <hr>
-        <p class="small text-muted">Optional: titles/descriptions will be applied to all uploaded images. If left blank, titles default to the service title.</p>
+        <p class="small text-muted"><?= __('Optional: titles/descriptions will be applied to all uploaded images. If left blank, titles default to the service title.') ?></p>
         <div class="mb-3">
-          <label class="form-label">Title (EN)</label>
+          <label class="form-label"><?= __('Title (EN)') ?></label>
           <input type="text" name="title_en_multi" class="form-control">
         </div>
         <div class="mb-3">
-          <label class="form-label">Title (TM)</label>
+          <label class="form-label"><?= __('Title (TM)') ?></label>
           <input type="text" name="title_tm_multi" class="form-control">
         </div>
         <div class="mb-3">
-          <label class="form-label">Title (RU)</label>
+          <label class="form-label"><?= __('Title (RU)') ?></label>
           <input type="text" name="title_ru_multi" class="form-control">
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (EN)</label>
+          <label class="form-label"><?= __('Description (EN)') ?></label>
           <textarea name="description_en_multi" class="form-control" rows="2"></textarea>
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (TM)</label>
+          <label class="form-label"><?= __('Description (TM)') ?></label>
           <textarea name="description_tm_multi" class="form-control" rows="2"></textarea>
         </div>
         <div class="mb-3">
-          <label class="form-label">Description (RU)</label>
+          <label class="form-label"><?= __('Description (RU)') ?></label>
           <textarea name="description_ru_multi" class="form-control" rows="2"></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="submit" name="add_images" class="btn btn-primary">Upload</button>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" name="add_images" class="btn btn-primary"><?= __('Upload') ?></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
       </div>
     </form>
   </div>

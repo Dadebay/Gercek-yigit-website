@@ -37,9 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $ins->execute([$page, $filename]);
                     }
                 }
-                $message = 'Images updated successfully.';
+                $message = __('Images updated successfully.');
             } else {
-                $message = 'Error uploading file for ' . $page;
+                $message = __('Upload failed:') . ' ' . __(ucfirst(str_replace('_', ' ', $page)));
             }
         }
     }
@@ -49,26 +49,23 @@ $stmt = $pdo->query("SELECT page_name, header_image FROM page_headers WHERE page
 $current_images = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
 
 ?>
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-12">
-            <h2>Page Header Images</h2>
-            <?php if ($message): ?>
-                <div class="alert alert-info"><?php echo $message; ?></div>
-            <?php endif; ?>
-            <form method="post" enctype="multipart/form-data">
-                <?php foreach ($pages as $page): ?>
-                    <div class="mb-3">
-                        <label for="<?php echo $page; ?>" class="form-label"><?php echo ucfirst($page); ?> Header Image</label>
-                        <input type="file" class="form-control" id="<?php echo $page; ?>" name="<?php echo $page; ?>">
-                        <?php if (!empty($current_images[$page])): ?>
-                            <?php $preview = str_starts_with($current_images[$page], 'img/') ? '../' . $current_images[$page] : 'uploads/' . $current_images[$page]; ?>
-                            <img src="<?php echo htmlspecialchars($preview); ?>" style="max-width:200px;max-height:100px;" class="mt-2" alt="<?php echo htmlspecialchars(ucfirst($page)); ?>">
-                        <?php endif; ?>
-                    </div>
-                <?php endforeach; ?>
-                <button type="submit" class="btn btn-primary">Update Images</button>
-            </form>
+<?php if ($message): ?>
+    <div class="alert alert-info"><?php echo $message; ?></div>
+<?php endif; ?>
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="card-body">
+        <div class="row g-4">
+            <?php foreach ($pages as $page): ?>
+                <div class="col-sm-6 col-xl-4">
+                    <label for="<?php echo $page; ?>" class="form-label"><?php echo __(ucfirst(str_replace('_', ' ', $page))); ?></label>
+                    <?php if (!empty($current_images[$page])): ?>
+                        <?php $preview = str_starts_with($current_images[$page], 'img/') ? '../' . $current_images[$page] : 'uploads/' . $current_images[$page]; ?>
+                        <img src="<?php echo htmlspecialchars($preview); ?>" class="w-100 mb-2" style="aspect-ratio:3/1;object-fit:cover" loading="lazy" alt="<?= __('Current picture') ?>">
+                    <?php endif; ?>
+                    <input type="file" class="form-control" id="<?php echo $page; ?>" name="<?php echo $page; ?>" accept="image/*">
+                </div>
+            <?php endforeach; ?>
         </div>
+        <button type="submit" class="btn btn-primary mt-4"><?= __('Save pictures') ?></button>
     </div>
-</div>
+</form>

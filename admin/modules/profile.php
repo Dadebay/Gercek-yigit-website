@@ -58,60 +58,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
             exit;
         }
     } else {
-        $message = "<div class='alert alert-danger'>Error updating profile.</div>";
+        $message = "<div class='alert alert-danger'>" . __('Error updating profile.') . "</div>";
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Profile Update</title>
-    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/icons/bootstrap-icons.min.css">
-</head>
-<body>
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-9">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <i class="bi bi-person-circle"></i> Update Profile
-                </div>
-                <div class="card-body">
-                    <?php if ($message) echo $message; ?>
-                    <form method="POST" enctype="multipart/form-data">
-                        <div class="mb-3 text-center">
-                            <?php if (!empty("../".$user['image'])): ?>
-                                <img src="<?php echo "../".$user['image']; ?>" class="rounded-circle mb-2" style="width:64px;height:64px;object-fit:cover;">
-                            <?php else: ?>
-                                <span class="bi bi-person-circle fs-1 text-muted mb-2"></span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input type="text" class="form-control" id="username" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Password (leave blank to keep current)</label>
-                            <input type="password" class="form-control" id="password" name="password">
-                        </div>
-                        <div class="mb-3">
-                            <label for="image" class="form-label">Profile Image</label>
-                            <input type="file" class="form-control" id="image" name="image">
-                        </div>
-                        <button type="submit" name="update_profile" class="btn btn-primary w-100">Update & Logout</button>
-                    </form>
-                </div>
+<div class="row"><div class="col-lg-7">
+    <?php if ($message) echo $message; ?>
+    <form method="POST" enctype="multipart/form-data" class="card">
+        <div class="card-body">
+            <?php if (!empty($user['image']) && is_file(__DIR__ . '/../' . $user['image'])): ?>
+                <img src="<?php echo htmlspecialchars($user['image']); ?>" class="avatar mb-3" style="width:72px;height:72px" alt="<?= __('Your current picture') ?>">
+            <?php endif; ?>
+            <div class="mb-3">
+                <label for="username" class="form-label"><?= __('Username') ?></label>
+                <input type="text" class="form-control" id="username" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" autocomplete="username" required>
             </div>
+            <div class="mb-3">
+                <label for="email" class="form-label"><?= __('E-mail') ?></label>
+                <input type="email" class="form-control" id="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label"><?= __('New password') ?></label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="new-password" aria-describedby="passwordHint">
+                <div class="form-text" id="passwordHint"><?= __('Leave empty to keep the current one.') ?></div>
+            </div>
+            <div class="mb-4">
+                <label for="image" class="form-label"><?= __('Picture') ?></label>
+                <input type="file" class="form-control" id="image" name="image" accept="image/*">
+            </div>
+            <button type="submit" name="update_profile" class="btn btn-primary"><?= __('Save and sign in again') ?></button>
         </div>
-    </div>
-</div>
-<script src="../assets/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    </form>
+</div></div>

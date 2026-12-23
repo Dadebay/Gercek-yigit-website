@@ -35,8 +35,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_post'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $short_description_en, $short_description_tm, $short_description_ru, $description_en, $description_tm, $description_ru, $date, $images]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Post added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding post.</div>";
+        ? "<div class='alert alert-success'>" . __('News added.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding news.') . "</div>";
 }
 
 // Post silme
@@ -55,8 +55,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM posts WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Post deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting post.</div>";
+        ? "<div class='alert alert-success'>" . __('News deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting news.') . "</div>";
 }
 
 // Post görünürlük toggle (gizle/göster)
@@ -70,8 +70,8 @@ if (isset($_GET['toggle']) && is_numeric($_GET['toggle'])) {
     $stmt = $pdo->prepare("UPDATE posts SET visible=? WHERE id=?");
     $result = $stmt->execute([$new, $id]);
     $message = $result
-        ? "<div class='alert alert-success'>Post " . ($new ? "shown" : "hidden") . ".</div>"
-        : "<div class='alert alert-danger'>Error updating visibility.</div>";
+        ? "<div class='alert alert-success'>" . __($new ? 'News shown.' : 'News hidden.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating visibility.') . "</div>";
 }
 
 // Post düzenleme
@@ -127,8 +127,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_post'])) {
     $result = $stmt->execute([$title_en, $title_tm, $title_ru, $short_description_en, $short_description_tm, $short_description_ru, $description_en, $description_tm, $description_ru, $date, $images, $visible, $id]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Post updated.</div>"
-        : "<div class='alert alert-danger'>Error updating post.</div>";
+        ? "<div class='alert alert-success'>" . __('News updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating news.') . "</div>";
 }
 
 // Mevcut postları çek
@@ -142,30 +142,27 @@ while ($row = $stmt->fetch()) {
 <div class="row">
     <div class="col-12">
         <?php if ($message): ?>
-            <div id="alert-message" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div id="alert-message" role="status">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
 
         <!-- Add Post Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addPostModal">
-            Add Post
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addPostModal">
+            <?= __('Add news') ?>
         </button>
 
         <!-- Posts List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Posts List</h5>
-            </div>
             <div class="card-body">
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Title (EN)</th>
-                            <th>Short Desc (EN)</th>
-                            <th>Images</th>
-                            <th>Actions</th>
+                            <th><?= __('Date') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Short Desc (EN)') ?></th>
+                            <th><?= __('Images') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -183,12 +180,12 @@ while ($row = $stmt->fetch()) {
                                 </td>
                                 <td>
                                     <?php if (!empty($post['visible']) && $post['visible'] == 1): ?>
-                                        <span class="badge bg-success">Visible</span>
+                                        <span class="badge bg-success"><?= __('Visible') ?></span>
                                     <?php else: ?>
-                                        <span class="badge bg-secondary">Hidden</span>
+                                        <span class="badge bg-secondary"><?= __('Hidden') ?></span>
                                     <?php endif; ?>
-                                    <a href="?toggle=<?php echo $post['id']; ?>" class="btn btn-sm btn-secondary ms-1">
-                                        <?php echo (!empty($post['visible']) && $post['visible'] == 1) ? 'Hide' : 'Show'; ?>
+                                    <a href="index.php?module=posts&toggle=<?php echo $post['id']; ?>" class="btn btn-sm btn-secondary ms-1">
+                                        <?php echo (!empty($post['visible']) && $post['visible'] == 1) ? __('Hide') : __('Show'); ?>
                                     </a>
                                     <a href="#" class="btn btn-sm btn-warning ms-1"
                                        data-bs-toggle="modal"
@@ -206,8 +203,8 @@ while ($row = $stmt->fetch()) {
                                        data-date="<?php echo $post['date']; ?>"
                                        data-images="<?php echo $post['images']; ?>"
                                        data-visible="<?php echo isset($post['visible']) ? $post['visible'] : 1; ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $post['id']; ?>" class="btn btn-sm btn-danger ms-1" onclick="return confirm('Delete this post?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=posts&delete=<?php echo $post['id']; ?>" class="btn btn-sm btn-danger ms-1" onclick="return confirm('<?= __('Delete this news item?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -218,61 +215,61 @@ while ($row = $stmt->fetch()) {
 
         <!-- Add Post Modal -->
         <div class="modal fade" id="addPostModal" tabindex="-1" aria-labelledby="addPostModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addPostModalLabel">Add New Post</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addPostModalLabel"><?= __('Add news') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label class="form-label">Title (EN)</label>
+                    <label class="form-label"><?= __('Title (EN)') ?></label>
                     <input type="text" class="form-control" name="title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Title (TM)</label>
+                    <label class="form-label"><?= __('Title (TM)') ?></label>
                     <input type="text" class="form-control" name="title_tm">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Title (RU)</label>
+                    <label class="form-label"><?= __('Title (RU)') ?></label>
                     <input type="text" class="form-control" name="title_ru">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (EN)</label>
+                    <label class="form-label"><?= __('Short Description (EN)') ?></label>
                     <input type="text" class="form-control" name="short_description_en" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (TM)</label>
+                    <label class="form-label"><?= __('Short Description (TM)') ?></label>
                     <input type="text" class="form-control" name="short_description_tm">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (RU)</label>
+                    <label class="form-label"><?= __('Short Description (RU)') ?></label>
                     <input type="text" class="form-control" name="short_description_ru">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (EN)</label>
+                    <label class="form-label"><?= __('Description (EN)') ?></label>
                     <textarea class="form-control" name="description_en" rows="4" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (TM)</label>
+                    <label class="form-label"><?= __('Description (TM)') ?></label>
                     <textarea class="form-control" name="description_tm" rows="4"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (RU)</label>
+                    <label class="form-label"><?= __('Description (RU)') ?></label>
                     <textarea class="form-control" name="description_ru" rows="4"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="date" class="form-label">Date</label>
+                    <label for="date" class="form-label"><?= __('Date') ?></label>
                     <input type="date" class="form-control" id="date" name="date" value="<?php echo date('Y-m-d'); ?>" required>
                 </div>
                 <div class="mb-3">
-                    <label for="images" class="form-label">Images (Multiple)</label>
+                    <label for="images" class="form-label"><?= __('Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="images" name="images[]" multiple required>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_post" class="btn btn-primary">Add Post</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_post" class="btn btn-primary"><?= __('Add news') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -280,68 +277,68 @@ while ($row = $stmt->fetch()) {
 
         <!-- Edit Post Modal -->
         <div class="modal fade" id="editPostModal" tabindex="-1" aria-labelledby="editPostModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editPostModalLabel">Edit Post</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editPostModalLabel"><?= __('Edit news') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="post_id" id="edit_post_id">
                 <div class="mb-3">
-                    <label class="form-label">Title (EN)</label>
+                    <label class="form-label"><?= __('Title (EN)') ?></label>
                     <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Title (TM)</label>
+                    <label class="form-label"><?= __('Title (TM)') ?></label>
                     <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Title (RU)</label>
+                    <label class="form-label"><?= __('Title (RU)') ?></label>
                     <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (EN)</label>
+                    <label class="form-label"><?= __('Short Description (EN)') ?></label>
                     <input type="text" class="form-control" id="edit_short_description_en" name="edit_short_description_en" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (TM)</label>
+                    <label class="form-label"><?= __('Short Description (TM)') ?></label>
                     <input type="text" class="form-control" id="edit_short_description_tm" name="edit_short_description_tm">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Short Description (RU)</label>
+                    <label class="form-label"><?= __('Short Description (RU)') ?></label>
                     <input type="text" class="form-control" id="edit_short_description_ru" name="edit_short_description_ru">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (EN)</label>
+                    <label class="form-label"><?= __('Description (EN)') ?></label>
                     <textarea class="form-control" id="edit_description_en" name="edit_description_en" rows="4" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (TM)</label>
+                    <label class="form-label"><?= __('Description (TM)') ?></label>
                     <textarea class="form-control" id="edit_description_tm" name="edit_description_tm" rows="4"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Description (RU)</label>
+                    <label class="form-label"><?= __('Description (RU)') ?></label>
                     <textarea class="form-control" id="edit_description_ru" name="edit_description_ru" rows="4"></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_date" class="form-label">Date</label>
+                    <label for="edit_date" class="form-label"><?= __('Date') ?></label>
                     <input type="date" class="form-control" id="edit_date" name="edit_date" required>
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="edit_visible" name="edit_visible" value="1">
-                    <label class="form-check-label" for="edit_visible">Visible on site</label>
+                    <label class="form-check-label" for="edit_visible"><?= __('Visible on site') ?></label>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_images" class="form-label">Add Images (Multiple)</label>
+                    <label for="edit_images" class="form-label"><?= __('Add Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="edit_images" name="edit_images[]" multiple>
                     <div id="edit_images_preview" class="mt-2"></div>
                     <input type="hidden" name="old_images" id="edit_old_images">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="edit_post" class="btn btn-primary">Update Post</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_post" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -408,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

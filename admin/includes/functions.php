@@ -82,4 +82,27 @@ if (!function_exists('save_uploaded_file')) {
         return move_uploaded_file($file['tmp_name'], $targetFile) ? $targetFile : false;
     }
 }
-?>
+
+if (!function_exists('image_to_webp')) {
+    // Makes a WebP copy (at most 1600 px) and a small "-thumb.webp" next to the picture, using the
+    // server's ImageMagick. Returns the new path, or the original path when the conversion fails.
+    function image_to_webp($path) {
+        $base = preg_replace('/\.\w+$/', '', $path);
+        $from = escapeshellarg($path . '[0]');
+        foreach (['-thumb.webp' => '640x640>', '.webp' => '1600x1600>'] as $ending => $size) {
+            $new = $base . $ending;
+            if ($new === $path) $new = $base . '-web.webp';
+            exec('convert ' . $from . ' -auto-orient -resize ' . escapeshellarg($size) . ' -strip -quality 82 ' . escapeshellarg($new) . ' 2>&1', $output, $failed);
+            if ($failed || !is_file($new) || !filesize($new)) {
+                error_log('WebP conversion failed: ' . implode(' ', $output));
+                return $path;
+            }
+        }
+        return $new;
+    }
+
+    function image_thumb($path) {
+        $thumb = preg_replace('/(-web)?\.webp$/', '-thumb.webp', $path);
+        return is_file($thumb) ? $thumb : $path;
+    }
+}

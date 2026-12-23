@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
     $fname = $_FILES['pdf']['name'];
     $ext = strtolower(pathinfo($fname, PATHINFO_EXTENSION));
     if ($ext !== 'pdf') {
-      $alert = '<div class="alert alert-warning">Only PDF files are allowed.</div>';
+      $alert = '<div class="alert alert-warning">' . __('Only PDF files are allowed.') . '</div>';
     } else {
       $safeBase = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', pathinfo($fname, PATHINFO_FILENAME));
       $newName = $safeBase . '_' . time() . '.pdf';
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
       if (move_uploaded_file($_FILES['pdf']['tmp_name'], $dest)) {
         $pdf_path = 'uploads/catalogues/' . $newName;
       } else {
-        $alert = '<div class="alert alert-danger">Failed to upload PDF.</div>';
+        $alert = '<div class="alert alert-danger">' . __('Failed to upload PDF.') . '</div>';
       }
     }
   }
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
     $imgExt = strtolower(pathinfo($imgName, PATHINFO_EXTENSION));
     $allowed = ['jpg','jpeg','png','webp'];
     if (!in_array($imgExt, $allowed, true)) {
-      $alert = '<div class="alert alert-warning">Image must be JPG, PNG, or WEBP.</div>';
+      $alert = '<div class="alert alert-warning">' . __('Image must be JPG, PNG, or WEBP.') . '</div>';
     } else {
       $safeImgBase = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', pathinfo($imgName, PATHINFO_FILENAME));
       $imgNew = $safeImgBase . '_' . time() . '.' . $imgExt;
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
         // Store relative path (same scheme as pdf_path)
         $image_path = 'uploads/catalogues/' . $imgNew;
       } else {
-        $alert = '<div class="alert alert-danger">Failed to upload image.</div>';
+        $alert = '<div class="alert alert-danger">' . __('Failed to upload image.') . '</div>';
       }
     }
   }
@@ -86,9 +86,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
     if ($title_en && $pdf_path) {
       $stmt = $pdo->prepare("INSERT INTO catalogues (title_en,title_tm,title_ru,description_en,description_tm,description_ru,pdf_path,image_path) VALUES (?,?,?,?,?,?,?,?)");
       $stmt->execute([$title_en,$title_tm,$title_ru,$description_en,$description_tm,$description_ru,$pdf_path,$image_path ?: null]);
-      $alert = '<div class="alert alert-success">Catalogue saved.</div>';
+      $alert = '<div class="alert alert-success">' . __('Catalogue saved.') . '</div>';
     } else {
-      $alert = '<div class="alert alert-warning">Please provide English title and a PDF file.</div>';
+      $alert = '<div class="alert alert-warning">' . __('Please provide English title and a PDF file.') . '</div>';
     }
   }
 }
@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
         $fname = $_FILES['pdf']['name'];
         $ext = strtolower(pathinfo($fname, PATHINFO_EXTENSION));
         if ($ext !== 'pdf') {
-          $alert = '<div class="alert alert-warning">Only PDF files are allowed.</div>';
+          $alert = '<div class="alert alert-warning">' . __('Only PDF files are allowed.') . '</div>';
         } else {
           $safeBase = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', pathinfo($fname, PATHINFO_FILENAME));
           $newName = $safeBase . '_' . time() . '.pdf';
@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
             }
             $pdf_path = 'uploads/catalogues/' . $newName;
           } else {
-            $alert = '<div class="alert alert-danger">Failed to upload PDF.</div>';
+            $alert = '<div class="alert alert-danger">' . __('Failed to upload PDF.') . '</div>';
           }
         }
       }
@@ -140,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
         $imgExt = strtolower(pathinfo($imgName, PATHINFO_EXTENSION));
         $allowed = ['jpg','jpeg','png','webp'];
         if (!in_array($imgExt, $allowed, true)) {
-          $alert = '<div class="alert alert-warning">Image must be JPG, PNG, or WEBP.</div>';
+          $alert = '<div class="alert alert-warning">' . __('Image must be JPG, PNG, or WEBP.') . '</div>';
         } else {
           $safeImgBase = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', pathinfo($imgName, PATHINFO_FILENAME));
           $imgNew = $safeImgBase . '_' . time() . '.' . $imgExt;
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
             }
             $image_path = 'uploads/catalogues/' . $imgNew;
           } else {
-            $alert = '<div class="alert alert-danger">Failed to upload image.</div>';
+            $alert = '<div class="alert alert-danger">' . __('Failed to upload image.') . '</div>';
           }
         }
       }
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
       if (!$alert) {
         $upd = $pdo->prepare("UPDATE catalogues SET title_en=?, title_tm=?, title_ru=?, description_en=?, description_tm=?, description_ru=?, pdf_path=?, image_path=? WHERE id=?");
         $upd->execute([$title_en,$title_tm,$title_ru,$description_en,$description_tm,$description_ru,$pdf_path,$image_path,$id]);
-        $alert = '<div class="alert alert-success">Catalogue updated.</div>';
+        $alert = '<div class="alert alert-success">' . __('Catalogue updated.') . '</div>';
       }
     }
   }
@@ -183,7 +183,7 @@ if (isset($_GET['delete'])) {
         @unlink($imgFull);
       }
       $pdo->prepare("DELETE FROM catalogues WHERE id=?")->execute([$id]);
-      $alert = '<div class="alert alert-success">Catalogue deleted.</div>';
+      $alert = '<div class="alert alert-success">' . __('Catalogue deleted.') . '</div>';
     }
   }
 }
@@ -191,63 +191,66 @@ if (isset($_GET['delete'])) {
 $items = $pdo->query("SELECT * FROM catalogues ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<div class="card shadow-sm">
+<div class="card mb-3">
   <div class="card-body">
-    <h5 class="card-title mb-2 d-flex align-items-center"><i class="bi bi-journal-richtext me-2"></i> Catalogues</h5>
-    <p class="text-muted mb-3">Upload PDF catalogues with multilingual titles and descriptions. Optionally add a cover image to represent the catalogue on the website.</p>
+    <h2 class="card-title mb-3"><?= __('Add a catalogue') ?></h2>
     <?php echo $alert; ?>
 
-    <form method="post" enctype="multipart/form-data" class="mb-4">
+    <form method="post" enctype="multipart/form-data" class="mb-0">
       <input type="hidden" name="action" value="create">
       <div class="row g-3">
         <div class="col-12 col-md-6">
-          <label class="form-label">Title (EN) *</label>
+          <label class="form-label"><?= __('Title (EN) *') ?></label>
           <input type="text" name="title_en" class="form-control" required>
         </div>
         <div class="col-12 col-md-6">
-          <label class="form-label">Title (TM)</label>
+          <label class="form-label"><?= __('Title (TM)') ?></label>
           <input type="text" name="title_tm" class="form-control">
         </div>
         <div class="col-12 col-md-6">
-          <label class="form-label">Title (RU)</label>
+          <label class="form-label"><?= __('Title (RU)') ?></label>
           <input type="text" name="title_ru" class="form-control">
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label">PDF File *</label>
+          <label class="form-label"><?= __('PDF File *') ?></label>
           <input type="file" name="pdf" accept="application/pdf" class="form-control" required>
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label">Cover Image (optional)</label>
+          <label class="form-label"><?= __('Cover Image (optional)') ?></label>
           <input type="file" name="image" accept="image/png,image/jpeg,image/webp" class="form-control">
         </div>
         <div class="col-12">
-          <label class="form-label">Description (EN)</label>
+          <label class="form-label"><?= __('Description (EN)') ?></label>
           <textarea name="description_en" class="form-control" rows="3"></textarea>
         </div>
         <div class="col-12">
-          <label class="form-label">Description (TM)</label>
+          <label class="form-label"><?= __('Description (TM)') ?></label>
           <textarea name="description_tm" class="form-control" rows="3"></textarea>
         </div>
         <div class="col-12">
-          <label class="form-label">Description (RU)</label>
+          <label class="form-label"><?= __('Description (RU)') ?></label>
           <textarea name="description_ru" class="form-control" rows="3"></textarea>
         </div>
         <div class="col-12 d-flex justify-content-end">
-          <button type="submit" class="btn btn-success"><i class="bi bi-plus-circle"></i> Add Catalogue</button>
+          <button type="submit" class="btn btn-success"><i class="bi bi-plus-circle"></i> <?= __('Add Catalogue') ?></button>
         </div>
       </div>
     </form>
 
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
     <div class="table-responsive">
       <table class="table table-striped align-middle" id="tblCatalogues">
         <thead>
           <tr>
             <th>ID</th>
-            <th>Title (EN)</th>
+            <th><?= __('Title (EN)') ?></th>
             <th>PDF</th>
-            <th>Image</th>
-            <th>Created</th>
-            <th>Actions</th>
+            <th><?= __('Image') ?></th>
+            <th><?= __('Created') ?></th>
+            <th><?= __('Actions') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -255,17 +258,17 @@ $items = $pdo->query("SELECT * FROM catalogues ORDER BY id DESC")->fetchAll(PDO:
             <tr>
               <td><?php echo (int)$it['id']; ?></td>
               <td><?php echo htmlspecialchars($it['title_en']); ?></td>
-              <td><a href="<?php echo htmlspecialchars($it['pdf_path']); ?>" target="_blank">View</a></td>
+              <td><a href="<?php echo htmlspecialchars($it['pdf_path']); ?>" target="_blank"><?= __('View') ?></a></td>
               <td>
                 <?php if (!empty($it['image_path'])): ?>
                   <img src="<?php echo htmlspecialchars($it['image_path']); ?>" alt="cover" style="height:40px;width:auto;object-fit:cover;border-radius:4px;">
                 <?php else: ?>
-                  <span class="text-muted">None</span>
+                  <span class="text-muted"><?= __('None') ?></span>
                 <?php endif; ?>
               </td>
               <td><?php echo htmlspecialchars($it['created_at']); ?></td>
               <td>
-                <a href="#" class="btn btn-sm btn-warning me-1"
+                <a href="#" class="btn btn-sm btn-warning"
                    data-bs-toggle="modal"
                    data-bs-target="#editCatalogueModal"
                    data-id="<?php echo (int)$it['id']; ?>"
@@ -277,9 +280,9 @@ $items = $pdo->query("SELECT * FROM catalogues ORDER BY id DESC")->fetchAll(PDO:
                    data-desc-ru="<?php echo htmlspecialchars($it['description_ru'] ?? ''); ?>"
                    data-pdf="<?php echo htmlspecialchars($it['pdf_path']); ?>"
                    data-image="<?php echo htmlspecialchars($it['image_path'] ?? ''); ?>">
-                   <i class="bi bi-pencil"></i> Edit
+                   <?= __('Edit') ?>
                 </a>
-                <a href="index.php?module=catalogues&delete=<?php echo (int)$it['id']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this item?');"><i class="bi bi-trash"></i></a>
+                <a href="index.php?module=catalogues&delete=<?php echo (int)$it['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this catalogue?') ?>');"><?= __('Delete') ?></a>
               </td>
             </tr>
           <?php endforeach; ?>
@@ -289,65 +292,57 @@ $items = $pdo->query("SELECT * FROM catalogues ORDER BY id DESC")->fetchAll(PDO:
   </div>
 </div>
 
-<script>
-  (function(){
-    if (window.jQuery && jQuery.fn.DataTable) {
-      jQuery('#tblCatalogues').DataTable({pageLength:10});
-    }
-  })();
-</script>
-
 <!-- Edit Catalogue Modal -->
 <div class="modal fade" id="editCatalogueModal" tabindex="-1" aria-labelledby="editCatalogueModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <form method="post" enctype="multipart/form-data" class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="editCatalogueModalLabel">Edit Catalogue</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="editCatalogueModalLabel"><?= __('Edit Catalogue') ?></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
       </div>
       <div class="modal-body">
         <input type="hidden" name="action" value="update">
         <input type="hidden" name="id" id="cat_edit_id">
         <div class="row g-3">
           <div class="col-12 col-md-6">
-            <label class="form-label">Title (EN) *</label>
+            <label class="form-label"><?= __('Title (EN) *') ?></label>
             <input type="text" name="title_en" id="cat_title_en" class="form-control" required>
           </div>
           <div class="col-12 col-md-6">
-            <label class="form-label">Title (TM)</label>
+            <label class="form-label"><?= __('Title (TM)') ?></label>
             <input type="text" name="title_tm" id="cat_title_tm" class="form-control">
           </div>
           <div class="col-12 col-md-6">
-            <label class="form-label">Title (RU)</label>
+            <label class="form-label"><?= __('Title (RU)') ?></label>
             <input type="text" name="title_ru" id="cat_title_ru" class="form-control">
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label">Replace PDF</label>
+            <label class="form-label"><?= __('Replace PDF') ?></label>
             <input type="file" name="pdf" accept="application/pdf" class="form-control">
             <div class="mt-1" id="cat_pdf_link"></div>
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label">Replace Cover Image</label>
+            <label class="form-label"><?= __('Replace Cover Image') ?></label>
             <input type="file" name="image" accept="image/png,image/jpeg,image/webp" class="form-control">
             <div class="mt-1"><img id="cat_img_preview" src="" alt="cover" style="height:40px;width:auto;object-fit:cover;border-radius:4px;display:none;"></div>
           </div>
           <div class="col-12">
-            <label class="form-label">Description (EN)</label>
+            <label class="form-label"><?= __('Description (EN)') ?></label>
             <textarea name="description_en" id="cat_desc_en" class="form-control" rows="3"></textarea>
           </div>
           <div class="col-12">
-            <label class="form-label">Description (TM)</label>
+            <label class="form-label"><?= __('Description (TM)') ?></label>
             <textarea name="description_tm" id="cat_desc_tm" class="form-control" rows="3"></textarea>
           </div>
           <div class="col-12">
-            <label class="form-label">Description (RU)</label>
+            <label class="form-label"><?= __('Description (RU)') ?></label>
             <textarea name="description_ru" id="cat_desc_ru" class="form-control" rows="3"></textarea>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Save Changes</button>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> <?= __('Save Changes') ?></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
       </div>
     </form>
   </div>
@@ -370,9 +365,9 @@ document.addEventListener('DOMContentLoaded', function() {
     var pdfLink = document.getElementById('cat_pdf_link');
     var imgPrev = document.getElementById('cat_img_preview');
     if (pdf) {
-      pdfLink.innerHTML = '<a href="' + pdf + '" target="_blank" class="btn btn-sm btn-outline-info"><i class="bi bi-file-pdf"></i> View current PDF</a>';
+      pdfLink.innerHTML = '<a href="' + pdf + '" target="_blank" class="btn btn-sm btn-outline-info"><i class="bi bi-file-pdf"></i> <?= __('View Current PDF') ?></a>';
     } else {
-      pdfLink.innerHTML = '<span class="text-muted">No PDF</span>';
+      pdfLink.innerHTML = '<span class="text-muted"><?= __('None') ?></span>';
     }
     if (img) {
       imgPrev.src = img; imgPrev.style.display = 'inline-block';

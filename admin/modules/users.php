@@ -22,8 +22,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_user'])) {
     $result = $stmt->execute([$username, $email, $hashed_password, $image]);
 
     $message = $result
-        ? "<div class='alert alert-success'>User added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding user.</div>";
+        ? "<div class='alert alert-success'>" . __('User added successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding user.') . "</div>";
 }
 
 // Kullanıcı silme
@@ -44,8 +44,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM users WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>User deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting user.</div>";
+        ? "<div class='alert alert-success'>" . __('User deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting user.') . "</div>";
 }
 
 // Kullanıcı düzenleme
@@ -80,8 +80,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_user'])) {
     }
 
     $message = $result
-        ? "<div class='alert alert-success'>User updated.</div>"
-        : "<div class='alert alert-danger'>Error updating user.</div>";
+        ? "<div class='alert alert-success'>" . __('User updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating user.') . "</div>";
 }
 
 // Mevcut kullanıcıları çek
@@ -93,31 +93,28 @@ while ($row = $stmt->fetch()) $users[] = $row;
 <div class="row">
     <div class="col-12">
         <?php if ($message): ?>
-            <div id="alert-message" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div id="alert-message" role="status">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
 
         <!-- Add User Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">
-            Add User
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addUserModal">
+            <?= __('Add user') ?>
         </button>
 
         <!-- Users List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Users List</h5>
-            </div>
             <div class="card-body">
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Image</th>
-                            <th>Username</th>
-                            <th>Email</th>
-                            <th>Created At</th>
-                            <th>Updated At</th>
-                            <th>Actions</th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Username') ?></th>
+                            <th><?= __('Email') ?></th>
+                            <th><?= __('Created At') ?></th>
+                            <th><?= __('Updated At') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -140,13 +137,13 @@ while ($row = $stmt->fetch()) $users[] = $row;
                                        data-username="<?php echo htmlspecialchars($user['username']); ?>"
                                        data-email="<?php echo htmlspecialchars($user['email']); ?>"
                                        data-image="<?php echo $user['image']; ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $user['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=users&delete=<?php echo $user['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this user?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
                         <?php if (empty($users)): ?>
-                            <tr><td colspan="6" class="text-center text-muted">No users found.</td></tr>
+                            <tr><td colspan="6" class="text-center text-muted"><?= __('No users found.') ?></td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -155,33 +152,33 @@ while ($row = $stmt->fetch()) $users[] = $row;
 
         <!-- Add User Modal -->
         <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addUserModalLabel">Add New User</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addUserModalLabel"><?= __('Add user') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
+                    <label for="username" class="form-label"><?= __('Username') ?></label>
                     <input type="text" class="form-control" id="username" name="username" required>
                 </div>
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
+                    <label for="email" class="form-label"><?= __('Email') ?></label>
                     <input type="email" class="form-control" id="email" name="email" required>
                 </div>
                 <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
+                    <label for="password" class="form-label"><?= __('Password') ?></label>
                     <input type="password" class="form-control" id="password" name="password" required>
                 </div>
                 <div class="mb-3">
-                    <label for="image" class="form-label">Image</label>
+                    <label for="image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="image" name="image">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_user" class="btn btn-primary">Add User</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_user" class="btn btn-primary"><?= __('Add user') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -189,36 +186,36 @@ while ($row = $stmt->fetch()) $users[] = $row;
 
         <!-- Edit User Modal -->
         <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editUserModalLabel"><?= __('Edit user') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="user_id" id="edit_user_id">
                 <div class="mb-3">
-                    <label for="edit_username" class="form-label">Username</label>
+                    <label for="edit_username" class="form-label"><?= __('Username') ?></label>
                     <input type="text" class="form-control" id="edit_username" name="edit_username" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_email" class="form-label">Email</label>
+                    <label for="edit_email" class="form-label"><?= __('Email') ?></label>
                     <input type="email" class="form-control" id="edit_email" name="edit_email" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_password" class="form-label">Password (leave blank to keep current)</label>
+                    <label for="edit_password" class="form-label"><?= __('Password (leave blank to keep current)') ?></label>
                     <input type="password" class="form-control" id="edit_password" name="edit_password">
                 </div>
                 <div class="mb-3">
-                    <label for="edit_image" class="form-label">Image</label>
+                    <label for="edit_image" class="form-label"><?= __('Image') ?></label>
                     <input type="file" class="form-control" id="edit_image" name="edit_image">
                     <img id="edit_image_preview" src="" style="max-width:40px;max-height:40px;" class="mt-2">
                     <input type="hidden" name="old_image" id="edit_old_image">
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="edit_user" class="btn btn-primary">Update User</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_user" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -242,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

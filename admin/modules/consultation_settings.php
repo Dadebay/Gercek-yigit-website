@@ -82,8 +82,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $message = $success
-        ? "<div class='alert alert-success'>Consultation settings updated successfully.</div>"
-        : "<div class='alert alert-danger'>Error updating records.</div>";
+        ? "<div class='alert alert-success'>" . __('Consultation settings updated successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating records.') . "</div>";
     
     // Verileri tekrar çek
     $stmt = $pdo->query("SELECT * FROM consultation_settings ORDER BY lang_code ASC");
@@ -104,21 +104,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Contact Page - Consultation Section Settings</h5>
-                <p class="text-muted mb-0">Manage the "Schedule a Free Consultation" section on contact page</p>
+                <h5 class="card-title"><?= __('Contact Page - Consultation Section Settings') ?></h5>
+                <p class="text-muted mb-0"><?= __('Manage the "Schedule a Free Consultation" section on contact page') ?></p>
             </div>
             <div class="card-body">
                 <form method="POST">
                     <!-- Map Embed (Google Maps iframe) -->
                     <div class="mb-4 p-3 bg-light border rounded">
                         <label for="map_embed_iframe" class="form-label fw-bold">
-                            <i class="bi bi-geo-alt"></i> Contact Page Map Embed (iframe or URL)
+                            <i class="bi bi-geo-alt"></i> <?= __('Contact Page Map Embed (iframe or URL)') ?>
                         </label>
-                        <textarea class="form-control mb-2" id="map_embed_iframe" name="map_embed_iframe" rows="3" placeholder="Paste Google Maps iframe HTML or the embed URL here..."><?php echo htmlspecialchars($map_embed_src); ?></textarea>
-                        <small class="text-muted">Paste the Google Maps embed iframe, or just the iframe's <code>src</code> URL. We store only the URL for security.</small>
+                        <textarea class="form-control mb-2" id="map_embed_iframe" name="map_embed_iframe" rows="3" placeholder="<?= __('Paste Google Maps iframe HTML or the embed URL here...') ?>"><?php echo htmlspecialchars($map_embed_src); ?></textarea>
+                        <small class="text-muted"><?= __('Paste the Google Maps embed iframe, or just the iframe\'s') ?> <code>src</code> <?= __('URL. We store only the URL for security.') ?></small>
                         <?php if (!empty($map_embed_src)): ?>
                             <div class="mt-3">
-                                <label class="form-label">Preview:</label>
+                                <label class="form-label"><?= __('Preview:') ?></label>
                                 <div class="ratio ratio-16x9 border rounded">
                                     <iframe src="<?php echo htmlspecialchars($map_embed_src); ?>" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                                 </div>
@@ -128,12 +128,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <!-- Email alıcı adresi (tüm diller için ortak) -->
                     <div class="mb-4 p-3 bg-light border rounded">
                         <label for="email_to" class="form-label fw-bold">
-                            <i class="bi bi-envelope-at"></i> Email Recipient Address (All Languages)
+                            <i class="bi bi-envelope-at"></i> <?= __('Email Recipient Address (All Languages)') ?>
                         </label>
                         <input type="email" class="form-control" id="email_to" name="email_to" 
                                value="<?php echo htmlspecialchars($consultation_settings['en']['email_to'] ?? 'info@bentvision.tech'); ?>" 
                                required>
-                        <small class="text-muted">This email address will receive all consultation form submissions</small>
+                        <small class="text-muted"><?= __('This email address will receive all consultation form submissions') ?></small>
                     </div>
 
                     <hr>
@@ -145,18 +145,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <i class="bi bi-translate"></i> <?php echo $label; ?> (<?php echo strtoupper($lang); ?>)
                             </h6>
                             
-                            <label for="title_<?php echo $lang; ?>" class="form-label">Section Title</label>
+                            <label for="title_<?php echo $lang; ?>" class="form-label"><?= __('Section Title') ?></label>
                             <input type="text" class="form-control mb-3" id="title_<?php echo $lang; ?>" name="title_<?php echo $lang; ?>"
                                    value="<?php echo htmlspecialchars($consultation_settings[$lang]['title'] ?? ''); ?>" required>
                             
-                            <label for="description_<?php echo $lang; ?>" class="form-label">Section Description</label>
+                            <label for="description_<?php echo $lang; ?>" class="form-label"><?= __('Section Description') ?></label>
                             <textarea class="form-control" id="description_<?php echo $lang; ?>" name="description_<?php echo $lang; ?>" rows="4" required><?php echo htmlspecialchars($consultation_settings[$lang]['description'] ?? ''); ?></textarea>
                         </div>
                     <?php endforeach; ?>
                     
                     <div class="text-center">
                         <button type="submit" class="btn btn-primary btn-lg px-5">
-                            <i class="bi bi-save"></i> Save All Settings
+                            <i class="bi bi-save"></i> <?= __('Save All Settings') ?>
                         </button>
                     </div>
                 </form>
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (alert) {
         setTimeout(function() {
             alert.style.display = 'none';
-        }, 3000);
+        }, 8000);
     }
 });
 </script>

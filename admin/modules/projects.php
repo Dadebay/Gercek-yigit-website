@@ -56,8 +56,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_project'])) {
     $result = $stmt->execute([$service_id, $year, $title_en, $title_tm, $title_ru, $description_en, $description_tm, $description_ru, $images, $videos]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Project added successfully.</div>"
-        : "<div class='alert alert-danger'>Error adding project.</div>";
+        ? "<div class='alert alert-success'>" . __('Project added successfully.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error adding project.') . "</div>";
 }
 
 // Proje resmi silme (tekil)
@@ -89,8 +89,8 @@ if (isset($_GET['delete_image']) && isset($_GET['project_id'])) {
         $result = $stmt->execute([$updated_images_str, $project_id]);
         
         $message = $result
-            ? "<div class='alert alert-success'>Image deleted.</div>"
-            : "<div class='alert alert-danger'>Error deleting image.</div>";
+            ? "<div class='alert alert-success'>" . __('Image deleted.') . "</div>"
+            : "<div class='alert alert-danger'>" . __('Error deleting image.') . "</div>";
             
         // Redirect to avoid re-execution on refresh (optional but good practice)
         // header("Location: index.php?module=projects&edit=$project_id"); 
@@ -120,8 +120,8 @@ if (isset($_GET['delete_video']) && isset($_GET['project_id'])) {
         $stmt = $pdo->prepare("UPDATE projects SET videos=? WHERE id=?");
         $result = $stmt->execute([$updated_videos_str, $project_id]);
         $message = $result
-            ? "<div class='alert alert-success'>Video deleted.</div>"
-            : "<div class='alert alert-danger'>Error deleting video.</div>";
+            ? "<div class='alert alert-success'>" . __('Video deleted.') . "</div>"
+            : "<div class='alert alert-danger'>" . __('Error deleting video.') . "</div>";
     }
 }
 
@@ -143,8 +143,8 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM projects WHERE id=?");
     $result = $stmt->execute([$id]);
     $message = $result
-        ? "<div class='alert alert-success'>Project deleted.</div>"
-        : "<div class='alert alert-danger'>Error deleting project.</div>";
+        ? "<div class='alert alert-success'>" . __('Project deleted.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error deleting project.') . "</div>";
 }
 
 // Proje düzenleme
@@ -201,8 +201,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['edit_project'])) {
     $result = $stmt->execute([$service_id, $year, $title_en, $title_tm, $title_ru, $description_en, $description_tm, $description_ru, $images, $videos, $id]);
 
     $message = $result
-        ? "<div class='alert alert-success'>Project updated.</div>"
-        : "<div class='alert alert-danger'>Error updating project.</div>";
+        ? "<div class='alert alert-success'>" . __('Project updated.') . "</div>"
+        : "<div class='alert alert-danger'>" . __('Error updating project.') . "</div>";
 }
 
 // Mevcut projeleri çek
@@ -231,70 +231,21 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
         <?php endif; ?>
 
         <!-- Add Project Button -->
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addProjectModal">
-            Add Project
+        <button type="button" class="btn btn-primary page-action" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+            <?= __('Add project') ?>
         </button>
 
         <!-- Projects List -->
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Projects List (Images size must be : 500px-600px)</h5>
-            </div>
             <div class="card-body">
-                <!-- <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Service</th>
-                            <th>Title (EN)</th>
-                            <th>Images</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($projects as $project): ?>
-                            <tr>
-                                <td><?php echo htmlspecialchars($services[$project['service_id']] ?? ''); ?></td>
-                                <td><?php echo htmlspecialchars($project['title_en']); ?></td>
-                                <td>
-                                    <?php foreach (explode(',', $project['images']) as $img): ?>
-                                        <?php if ($img): ?>
-                                            <div class="d-inline-block position-relative me-1 mb-1">
-                                                <img src="<?php echo $img; ?>" style="max-width:60px;max-height:40px;">
-                                                <a href="index.php?module=projects&delete_image=<?php echo urlencode($img); ?>&project_id=<?php echo $project['id']; ?>" 
-                                                   class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                                                   onclick="return confirm('Delete this image?');"
-                                                   style="font-size: 0.6rem; padding: 0.2em 0.4em; text-decoration: none;">&times;</a>
-                                            </div>
-                                        <?php endif; ?>
-                                    <?php endforeach; ?>
-                                </td>
-                                <td>
-                                    <a href="#" class="btn btn-sm btn-warning"
-                                       data-bs-toggle="modal"
-                                       data-bs-target="#editProjectModal"
-                                       data-id="<?php echo $project['id']; ?>"
-                                       data-service-id="<?php echo $project['service_id']; ?>"
-                                       data-title-en="<?php echo htmlspecialchars($project['title_en']); ?>"
-                                       data-title-tm="<?php echo htmlspecialchars($project['title_tm']); ?>"
-                                       data-title-ru="<?php echo htmlspecialchars($project['title_ru']); ?>"
-                                       data-description-en="<?php echo htmlspecialchars($project['description_en']); ?>"
-                                       data-description-tm="<?php echo htmlspecialchars($project['description_tm']); ?>"
-                                       data-description-ru="<?php echo htmlspecialchars($project['description_ru']); ?>"
-                                       data-images="<?php echo $project['images']; ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $project['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this project?');">Delete</a>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table> -->
+<p class="card-hint"><?= __('Recommended picture size: 500 × 600 px') ?></p>
                 <table id="projectsTable" class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Service</th>
-                            <th>Title (EN)</th>
-                            <th>Images</th>
-                            <th>Actions</th>
+                            <th><?= __('Service') ?></th>
+                            <th><?= __('Title (EN)') ?></th>
+                            <th><?= __('Images') ?></th>
+                            <th><?= __('Actions') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -309,8 +260,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                                         $imgCount = count($imgs);
                                         $vidCount = count($vids);
                                     ?>
-                                    <span class="badge bg-primary">Images: <?php echo $imgCount; ?></span>
-                                    <span class="badge bg-secondary ms-1">Videos: <?php echo $vidCount; ?></span>
+                                    <span class="badge bg-primary"><?= __('Images:') ?> <?php echo $imgCount; ?></span>
+                                    <span class="badge bg-secondary ms-1"><?= __('Videos:') ?> <?php echo $vidCount; ?></span>
                                 </td>
                                 <td>
                                     <a href="#" class="btn btn-sm btn-warning"
@@ -327,8 +278,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                                     data-description-ru="<?php echo htmlspecialchars($project['description_ru']); ?>"
                                     data-images="<?php echo $project['images']; ?>"
                                     data-videos="<?php echo $project['videos'] ?? ''; ?>"
-                                    >Edit</a>
-                                    <a href="?delete=<?php echo $project['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('Delete this project?');">Delete</a>
+                                    ><?= __('Edit') ?></a>
+                                    <a href="index.php?module=projects&delete=<?php echo $project['id']; ?>" class="btn btn-sm btn-danger" onclick="return confirm('<?= __('Delete this project?') ?>');"><?= __('Delete') ?></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -339,67 +290,67 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
         <!-- Add Project Modal -->
         <div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="addProjectModalLabel">Add New Project</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="addProjectModalLabel"><?= __('Add project') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
-                    <label for="service_id" class="form-label">Service Type</label>
+                    <label for="service_id" class="form-label"><?= __('Service Type') ?></label>
                     <select class="form-select" id="service_id" name="service_id" required>
-                        <option value="">Select Service</option>
+                        <option value=""><?= __('Select Service') ?></option>
                         <?php foreach ($services as $sid => $stitle): ?>
                             <option value="<?php echo $sid; ?>"><?php echo htmlspecialchars($stitle); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="year" class="form-label">Project Year</label>
+                    <label for="year" class="form-label"><?= __('Project Year') ?></label>
                     <input type="number" class="form-control" id="year" name="year" min="2000" max="2100" value="<?php echo date('Y'); ?>" required>
-                    <small class="text-muted">Enter the year of the project</small>
+                    <small class="text-muted"><?= __('Enter the year of the project') ?></small>
                 </div>
                 <div class="mb-3">
-                    <label for="title_en" class="form-label">Title (English)</label>
+                    <label for="title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="title_en" name="title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="title_tm" name="title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="title_ru" class="form-label">Title (Русский)</label>
+                    <label for="title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="title_ru" name="title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="description_en" class="form-label">Description (English)</label>
+                    <label for="description_en" class="form-label"><?= __('Description (English)') ?></label>
                     <textarea class="form-control" id="description_en" name="description_en" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_tm" class="form-label">Description (Türkmençe)</label>
+                    <label for="description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                     <textarea class="form-control" id="description_tm" name="description_tm" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="description_ru" class="form-label">Description (Русский)</label>
+                    <label for="description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                     <textarea class="form-control" id="description_ru" name="description_ru" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="images" class="form-label">Images (Multiple)</label>
+                    <label for="images" class="form-label"><?= __('Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="images" name="images[]" multiple required>
                 </div>
                 <div class="mb-3">
-                    <label for="videos" class="form-label">Videos (Multiple, mp4/webm/mov)</label>
+                    <label for="videos" class="form-label"><?= __('Videos (Multiple, mp4/webm/mov)') ?></label>
                     <input type="file" class="form-control" id="videos" name="videos[]" multiple accept="video/*">
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="is_active" name="is_active" value="1" checked>
-                    <label class="form-check-label" for="is_active">Show on Frontend</label>
+                    <label class="form-check-label" for="is_active"><?= __('Show on Frontend') ?></label>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="submit" name="add_project" class="btn btn-primary">Add Project</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="add_project" class="btn btn-primary"><?= __('Add project') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -407,67 +358,67 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
         <!-- Edit Project Modal -->
         <div class="modal fade" id="editProjectModal" tabindex="-1" aria-labelledby="editProjectModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <form method="POST" enctype="multipart/form-data" class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title" id="editProjectModalLabel">Edit Project</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="editProjectModalLabel"><?= __('Edit project') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= __('Close') ?>"></button>
               </div>
               <div class="modal-body">
                 <input type="hidden" name="project_id" id="edit_project_id">
                 <div class="mb-3">
-                    <label for="edit_service_id" class="form-label">Service Type</label>
+                    <label for="edit_service_id" class="form-label"><?= __('Service Type') ?></label>
                     <select class="form-select" id="edit_service_id" name="edit_service_id" required>
-                        <option value="">Select Service</option>
+                        <option value=""><?= __('Select Service') ?></option>
                         <?php foreach ($services as $sid => $stitle): ?>
                             <option value="<?php echo $sid; ?>"><?php echo htmlspecialchars($stitle); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_year" class="form-label">Project Year</label>
+                    <label for="edit_year" class="form-label"><?= __('Project Year') ?></label>
                     <input type="number" class="form-control" id="edit_year" name="edit_year" min="2000" max="2100" required>
-                    <small class="text-muted">Enter the year of the project</small>
+                    <small class="text-muted"><?= __('Enter the year of the project') ?></small>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_en" class="form-label">Title (English)</label>
+                    <label for="edit_title_en" class="form-label"><?= __('Title (English)') ?></label>
                     <input type="text" class="form-control" id="edit_title_en" name="edit_title_en" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_tm" class="form-label">Title (Türkmençe)</label>
+                    <label for="edit_title_tm" class="form-label"><?= __('Title (Türkmençe)') ?></label>
                     <input type="text" class="form-control" id="edit_title_tm" name="edit_title_tm" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_title_ru" class="form-label">Title (Русский)</label>
+                    <label for="edit_title_ru" class="form-label"><?= __('Title (Русский)') ?></label>
                     <input type="text" class="form-control" id="edit_title_ru" name="edit_title_ru" required>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_en" class="form-label">Description (English)</label>
+                    <label for="edit_description_en" class="form-label"><?= __('Description (English)') ?></label>
                     <textarea class="form-control" id="edit_description_en" name="edit_description_en" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_tm" class="form-label">Description (Türkmençe)</label>
+                    <label for="edit_description_tm" class="form-label"><?= __('Description (Türkmençe)') ?></label>
                     <textarea class="form-control" id="edit_description_tm" name="edit_description_tm" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_description_ru" class="form-label">Description (Русский)</label>
+                    <label for="edit_description_ru" class="form-label"><?= __('Description (Русский)') ?></label>
                     <textarea class="form-control" id="edit_description_ru" name="edit_description_ru" rows="3" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="edit_images" class="form-label">Add Images (Multiple)</label>
+                    <label for="edit_images" class="form-label"><?= __('Add Images (Multiple)') ?></label>
                     <input type="file" class="form-control" id="edit_images" name="edit_images[]" multiple>
                     <div id="edit_images_preview" class="mt-2"></div>
                     <input type="hidden" name="old_images" id="edit_old_images">
                 </div>
                 <div class="mb-3">
-                    <label for="edit_videos" class="form-label">Add Videos (Multiple)</label>
+                    <label for="edit_videos" class="form-label"><?= __('Add Videos (Multiple)') ?></label>
                     <input type="file" class="form-control" id="edit_videos" name="edit_videos[]" multiple accept="video/*">
                     <div id="edit_videos_preview" class="mt-2"></div>
                     <input type="hidden" name="old_videos" id="edit_old_videos">
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="edit_is_active" name="edit_is_active" value="1">
-                    <label class="form-check-label" for="edit_is_active">Show on Frontend</label>
+                    <label class="form-check-label" for="edit_is_active"><?= __('Show on Frontend') ?></label>
                 </div>
               </div>
             <script>
@@ -510,7 +461,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                             if (!vid) return;
                             var div = document.createElement('div');
                             div.className = 'd-inline-block position-relative me-1 mb-1';
-                            div.innerHTML = '<span class="badge bg-secondary">Video</span>';
+                            div.innerHTML = '<span class="badge bg-secondary"><?= __('Video') ?></span>';
                             vidPreview.appendChild(div);
                         });
                     }
@@ -518,8 +469,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
             });
             </script>
               <div class="modal-footer">
-                <button type="submit" name="edit_project" class="btn btn-primary">Update Project</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" name="edit_project" class="btn btn-primary"><?= __('Save changes') ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= __('Cancel') ?></button>
               </div>
             </form>
           </div>
@@ -556,7 +507,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
                             <img src="${img}" style="max-width:100px;max-height:80px;" class="border rounded">
                             <a href="index.php?module=projects&delete_image=${encodeURIComponent(img)}&project_id=${projectId}" 
                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white text-decoration-none"
-                               onclick="return confirm('Delete this image?');"
+                               onclick="return confirm('<?= __('Delete this image?') ?>');"
                                style="cursor:pointer;">
                                 &times;
                             </a>
@@ -574,18 +525,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
         if (alert) {
             setTimeout(function() {
                 alert.style.display = 'none';
-            }, 3000);
+            }, 8000);
         }
-    });
-</script>
-<script>
-    $(document).ready(function() {
-        $('#projectsTable').DataTable({
-            "paging": true,       // Sayfalama
-            "searching": true,    // Arama
-            "ordering": true,     // Sıralama
-            "info": true,         // Tablo bilgisi
-            "lengthChange": true  // Sayfa uzunluğu seçici
-        });
     });
 </script>
