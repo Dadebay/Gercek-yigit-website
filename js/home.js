@@ -70,6 +70,7 @@
      const nextIndex = (activeBanner + 1) % banners.length;
      const next = banners[nextIndex];
      if (next.dataset.src) {
+       if (next.dataset.srcset) next.srcset = next.dataset.srcset;
        next.src = next.dataset.src;
        delete next.dataset.src;
      }

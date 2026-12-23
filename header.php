@@ -161,7 +161,6 @@ if (isset($pdo)) {
 $page_titles = [
   'home' => t('home'), 'about' => t('about_us'), 'services' => t('services'),
   'agriculture' => ['en'=>'Agricultural machinery','tm'=>'Oba hojalyk tehnikasy','ru'=>'Сельхозтехника'][$lang] ?? 'Agricultural machinery',
-  'komteks' => 'Komteks Kompresör',
   'service_detail' => t('services'), 'projects' => t('projects'),
   'project_detail' => t('projects'), 'certificates' => t('certificates'),
   'news' => t('news'), 'news_detail' => t('news'), 'contact' => t('contact_us'),
@@ -203,17 +202,17 @@ require_once __DIR__ . '/inc/editorial.php';
  <meta name="theme-color" content="#fbf8f0">
  <meta property="og:image" content="<?= htmlspecialchars(site_media_url('','img/research/textile-weaving-original.webp')) ?>">
  <link rel="icon" type="image/png" sizes="64x64" href="<?= $base_path ?>img/brand/gercek-yigit-favicon.png?v=20261126">
- <link rel="stylesheet" href="<?= $base_path ?>css/home.css?v=20261126-hm5">
+ <link rel="stylesheet" href="<?= $base_path ?>css/home.css?v=20261223-1">
  <link rel="stylesheet" href="<?= $base_path ?>css/typography.css?v=20261014">
  <link rel="stylesheet" href="<?= $base_path ?>css/pages.css?v=20261127-office3">
  <?php if ($current_page === 'agriculture'): ?><link rel="stylesheet" href="<?= $base_path ?>css/agriculture.css?v=20261128-brand-details"><?php endif; ?>
  <link rel="stylesheet" href="<?= $base_path ?>css/theme.css?v=20261127-gold1">
- <link rel="stylesheet" href="<?= $base_path ?>css/client-brand.css?v=20261126-hm5">
+ <link rel="stylesheet" href="<?= $base_path ?>css/client-brand.css?v=20261223-1">
  <link rel="stylesheet" href="<?= $base_path ?>css/header.css?v=20261126-hd10">
- <link rel="stylesheet" href="<?= $base_path ?>css/redesign.css?v=20261128-nav-state1">
- <?php if ($is_editorial_home): ?><link rel="stylesheet" href="<?= $base_path ?>css/home-v2.css?v=20261127-gold1"><?php endif; ?>
+ <link rel="stylesheet" href="<?= $base_path ?>css/redesign.css?v=20261223-1">
+ <?php if ($is_editorial_home): ?><link rel="stylesheet" href="<?= $base_path ?>css/home-v2.css?v=20261223-1"><?php endif; ?>
  <?php if ($current_page === 'contact'): ?><link rel="stylesheet" href="<?= $base_path ?>css/contact.css?v=20261127-contact1"><?php endif; ?>
- <?php if (in_array($current_page,['about','services'],true)): ?><link rel="stylesheet" href="<?= $base_path ?>css/company-pages.css?v=20261128-model-photos2"><?php endif; ?>
+ <?php if (in_array($current_page,['about','services'],true)): ?><link rel="stylesheet" href="<?= $base_path ?>css/company-pages.css?v=20261223-1"><?php endif; ?>
 </head>
 <body class="editorial-home<?= $is_editorial_home ? '' : ' editorial-inner' ?>">
 <?php require __DIR__ . '/inc/home-nav.php'; ?>

@@ -20,7 +20,6 @@
      <div class="rd-footer-links">
       <a href="<?= $base_path ?>index.php?page=agriculture"><?= $he($home_copy['agriculture']) ?></a>
       <?php if ((int)($menu_enabled['services'] ?? 1)): ?><a href="<?= $base_path ?>index.php?page=services"><?= $he(t('services')) ?></a><?php endif; ?>
-      <a href="<?= $base_path ?>index.php?page=komteks">Komteks Kompresör</a>
      </div>
     </nav>
     <div class="rd-footer-contact"><h2><?= $he($home_copy['follow']) ?></h2>
@@ -35,6 +34,7 @@
  </footer>
  <?php require __DIR__ . '/media-dialog.php'; ?>
  <script src="<?= $base_path ?>js/pages.js?v=20261014" defer></script>
- <script src="<?= $base_path ?>js/home.js?v=20261127-rd2" defer></script>
+ <script src="<?= $base_path ?>js/home.js?v=20261223-srcset1" defer></script>
+ <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"<?= $base_path ?>index.php\\?page=*"},{"not":{"selector_matches":"[href*='lang=']"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

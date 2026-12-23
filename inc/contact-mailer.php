@@ -9,7 +9,7 @@ function contact_mail_settings(?PDO $pdo = null): array {
         'smtp_password' => '',
         'from_email' => 'dadebaygurbanow333@gmail.com',
         'from_name' => 'Gerçek Ýigit',
-        'to_email' => 'dadebaygurbanow333@gmail.com',
+        'to_email' => 'info@gercekyigit.com.tm, dadebaygurbanow333@gmail.com',
     ];
 
     // Retain existing hosted SMTP settings, while allowing local use without a database.
@@ -44,7 +44,7 @@ function contact_send_message(array $settings, array $fields, array $labels = []
     $password = (string)($settings['smtp_password'] ?? '');
     $host = trim((string)($settings['smtp_host'] ?? ''));
     $from = trim((string)($settings['from_email'] ?? '')) ?: $username;
-    $to = trim((string)($settings['to_email'] ?? ''));
+    $recipients = array_map('trim', explode(',', (string)($settings['to_email'] ?? '')));
     $email = trim((string)($fields['email'] ?? ''));
     $name = trim((string)($fields['name'] ?? ''));
     $message = trim((string)($fields['message'] ?? ''));
@@ -52,7 +52,7 @@ function contact_send_message(array $settings, array $fields, array $labels = []
     if ($host === '' || ($username !== '' && trim($password) === '')) {
         throw new RuntimeException('SMTP authentication has not been configured.');
     }
-    foreach ([$from, $to, $email] as $address) {
+    foreach ([$from, $email, ...$recipients] as $address) {
         if (!filter_var($address, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Invalid email address.');
     }
     if ($name === '' || $message === '') throw new InvalidArgumentException('Contact name and message are required.');
@@ -73,8 +73,10 @@ function contact_send_message(array $settings, array $fields, array $labels = []
     $mail->CharSet = \PHPMailer\PHPMailer\PHPMailer::CHARSET_UTF8;
     $mail->Encoding = \PHPMailer\PHPMailer\PHPMailer::ENCODING_BASE64;
     $mail->setFrom($from, (string)($settings['from_name'] ?? 'Gerçek Ýigit'));
-    // The configured recipient is independent from both the sender and visitor input.
-    $mail->addAddress($to);
+    // The visible sender may differ from the mailbox; the envelope sender stays the authenticated account.
+    if (filter_var($username, FILTER_VALIDATE_EMAIL)) $mail->Sender = $username;
+    // The configured recipients are independent from both the sender and visitor input.
+    foreach ($recipients as $recipient) $mail->addAddress($recipient);
     $mail->addReplyTo($email, $name);
     $mail->Subject = trim(str_replace(["\r","\n"], ' ', (string)($fields['subject'] ?? ''))) ?: 'Gerçek Ýigit — Contact';
 

@@ -46,8 +46,7 @@
 .editorial-home .hm-models img { display:block; width:100%; height:auto; aspect-ratio:1.35; object-fit:cover; object-position:center; }
 .hm-facts { border-top:0; gap:16px; }
 .hm-facts div,.hm-facts div:first-child { padding:26px 28px; border:1px solid var(--h-line); border-radius:var(--hv-radius); background:var(--h-raised); }
-.hm-komteks { background:#eee1c1; }
-.hm-komteks,.hm-contact { margin-inline:clamp(10px,1.4vw,24px); border-radius:calc(var(--hv-radius) + 8px); }
+.hm-contact { margin-inline:clamp(10px,1.4vw,24px); border-radius:calc(var(--hv-radius) + 8px); }
 .hm-contact { margin-bottom:clamp(10px,1.4vw,24px); }
 .editorial-home .hm-btn,.hm-btn { border-radius:99px; }
 @media (hover:hover) and (pointer:fine) {

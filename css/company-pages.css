@@ -68,10 +68,6 @@
 .cp-product-info h3 a { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
 .cp-product-info h3 svg.hgi-icon { width:22px; height:22px; }
 .cp-product-info > p { max-width:50ch; margin:10px 0 0; color:var(--h-muted); font-size:15px; line-height:1.6; }
-.cp-komteks { display:grid; grid-template-columns:.85fr 1.15fr; align-items:center; gap:48px; padding-block:48px; }
-.cp-komteks-photo { display:block; overflow:hidden; border:1px solid var(--cp-line); border-radius:12px; background:#fff; }
-.cp-komteks-photo img { display:block; width:100%; height:auto; }
-.cp-komteks p { max-width:54ch; margin:16px 0; color:var(--h-muted); font-size:16px; line-height:1.6; }
 @media(hover:hover) and (pointer:fine) {
  .cp-button:hover { background:#dec078; border-color:#dec078; }
  .cp-text-link:hover,.cp-preview:hover,.cp-product-info a:hover { color:var(--h-link-hover); }
@@ -89,7 +85,7 @@
  .cp-tractor-copy h2 { font-size:28px; }
 }
 @media(max-width:760px) {
- .cp-about-hero,.cp-tractor-showcase,.cp-production-inner,.cp-komteks { grid-template-columns:1fr; gap:28px; }
+ .cp-about-hero,.cp-tractor-showcase,.cp-production-inner { grid-template-columns:1fr; gap:28px; }
  .cp-about-hero { padding-bottom:36px; }
  .cp-company-facts { grid-template-columns:1fr 1fr; gap:20px; }
  .cp-company-facts div { display:block; }

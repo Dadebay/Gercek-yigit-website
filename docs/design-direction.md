@@ -1,6 +1,6 @@
 # Gerçek Ýigit tasarım yönü
 
-**İş:** Türkmenistan'da tekstil ve çorap üretimi, tarım makineleri ve Komteks Kompresör ekipmanları. Ziyaretçinin ana işi faaliyet alanını anlamak, gerçek ürün görsellerini incelemek ve firmaya ulaşmak. Müşterinin güncel düzeltmesine göre inşaat ve iş makinesi alanları kaldırıldı.
+**İş:** Türkmenistan'da tekstil ve çorap üretimi ve tarım makineleri. Ziyaretçinin ana işi faaliyet alanını anlamak, gerçek ürün görsellerini incelemek ve firmaya ulaşmak. Müşterinin güncel düzeltmesine göre inşaat ve iş makinesi alanları kaldırıldı.
 
 **Görsel fikir:** Üretimden tarlaya. Şirketin iplik hattı, bitmiş örtüsü ve traktör malzemeleri farklı ölçülerde fotoğraf alanları olarak yerleştirilir. Fotoğraflar net kenarlı ve doğal oranlıdır; bulanık yan dolgu kullanılmaz. Tasarımda altın renk ana vurgu, taş/krem zemin ve koyu mürekkep metin kullanılır.
 

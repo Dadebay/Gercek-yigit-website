@@ -152,14 +152,14 @@ return json_decode(<<<'JSON'
   "ru": "Услуги спецтехники"
  },
  "about_title": {
-  "en": "Textiles, tractors and industrial equipment.",
-  "tm": "Dokma, traktorlar we senagat enjamlary.",
-  "ru": "Текстиль, тракторы и промышленное оборудование."
+  "en": "Textiles, socks and tractors.",
+  "tm": "Dokma, jorap we traktorlar.",
+  "ru": "Текстиль, носки и тракторы."
  },
  "about_intro": {
-  "en": "Established in Ashgabat in 2020, Gerçek Ýigit works in textile and sock production, agricultural machinery and Komteks equipment. Its Mary branch produces cotton yarn and textiles.",
-  "tm": "2020-nji ýylda Aşgabatda döredilen Gerçek Ýigit dokma we jorap önümçiligi, oba hojalyk tehnikasy hem-de Komteks enjamlary bilen meşgullanýar. Marydaky bölümi pagta ýüplügini we dokma önümlerini öndürýär.",
-  "ru": "Основанная в Ашхабаде в 2020 году компания Gerçek Ýigit занимается производством текстиля и носков, сельскохозяйственной техникой и оборудованием Komteks. Филиал в Мары выпускает хлопковую пряжу и текстиль."
+  "en": "Established in Ashgabat in 2020, Gerçek Ýigit works in textile and sock production and agricultural machinery. Its Mary branch produces cotton yarn and textiles.",
+  "tm": "2020-nji ýylda Aşgabatda döredilen Gerçek Ýigit dokma we jorap önümçiligi hem-de oba hojalyk tehnikasy bilen meşgullanýar. Marydaky bölümi pagta ýüplügini we dokma önümlerini öndürýär.",
+  "ru": "Основанная в Ашхабаде в 2020 году компания Gerçek Ýigit занимается производством текстиля и носков, а также сельскохозяйственной техникой. Филиал в Мары выпускает хлопковую пряжу и текстиль."
  },
  "our_story": {
   "en": "Our story",
@@ -257,9 +257,9 @@ return json_decode(<<<'JSON'
   "ru": "Узнайте о продукции и услугах."
  },
  "contact_desc": {
-  "en": "Tell us which textile product, tractor model or Komteks equipment you need.",
-  "tm": "Size gerek bolan dokma önümi, traktor modeli ýa-da Komteks enjamy barada ýazyň.",
-  "ru": "Напишите, какой текстиль, модель трактора или оборудование Komteks вас интересует."
+  "en": "Tell us which textile product or tractor model you need.",
+  "tm": "Size gerek bolan dokma önümi ýa-da traktor modeli barada ýazyň.",
+  "ru": "Напишите, какой текстиль или модель трактора вас интересует."
  },
  "write_us": {
   "en": "Write to us",

@@ -7,9 +7,7 @@ if ((int)($menu_enabled['services'] ?? 1)) $nav_primary[] = ['href'=>$base_path.
 $nav_primary[] = ['href'=>$base_path.'index.php?page=agriculture','label'=>$home_copy['agriculture'],'aria'=>$current_page === 'agriculture' ? 'page' : ''];
 $nav_primary[] = ['href'=>$base_path.'index.php?page=gallery','label'=>$home_copy['inside'],'aria'=>$current_page === 'gallery' ? 'page' : ''];
 if ((int)($menu_enabled['news'] ?? 1)) $nav_primary[] = ['href'=>$base_path.'index.php?page=news','label'=>$home_copy['journal'],'aria'=>in_array($current_page,['news','news_detail'],true) ? 'location' : ''];
-$nav_more = [
-  ['href'=>$base_path.'index.php?page=komteks','label'=>'Komteks Kompresör','aria'=>$current_page === 'komteks' ? 'page' : '','ext'=>false],
-];
+$nav_more = [];
 foreach (['services','gallery','certificates','catalogues'] as $nav_page) {
   if (!(int)($menu_enabled[$nav_page] ?? 1)) continue;
   $nav_more[] = ['href'=>$base_path.'index.php?page='.$nav_page,'label'=>t($nav_page),'aria'=>$current_page === $nav_page ? 'page' : '','ext'=>false];

@@ -7,18 +7,18 @@ if (isset($pdo)) {
     } catch (Exception $e) { error_log('Homepage content unavailable: ' . $e->getMessage()); }
 }
 $sector_config = [
-    2 => ['key'=>'textile', 'image'=>'img/products/cotton-blankets.webp', 'w'=>950, 'h'=>650],
-    3 => ['key'=>'socks', 'image'=>'img/products/cotton-socks.webp', 'w'=>1536, 'h'=>1024],
-    1 => ['key'=>'machinery', 'image'=>'img/research/df903h-hero-landscape.webp', 'w'=>1672, 'h'=>941],
+    2 => ['key'=>'textile', 'image'=>'img/products/cotton-blankets-card.webp', 'thumb'=>'img/products/cotton-blankets-thumb.webp', 'w'=>800, 'h'=>547],
+    3 => ['key'=>'socks', 'image'=>'img/products/cotton-socks-card.webp', 'thumb'=>'img/products/cotton-socks-thumb.webp', 'w'=>800, 'h'=>533],
+    1 => ['key'=>'machinery', 'image'=>'img/research/df903h-hero-landscape-card.webp', 'thumb'=>'img/research/df903h-hero-landscape-thumb.webp', 'w'=>800, 'h'=>450],
 ];
 $home_sectors = $sector_config;
 $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
 ?>
 <section class="hv-hero" aria-labelledby="hero-title">
  <div class="hv-slides" aria-hidden="true">
-  <img class="hv-bg is-active" src="<?= $base_path ?>img/banners/spinning.webp" alt="" width="1600" height="900" fetchpriority="high">
-  <img class="hv-bg" data-src="<?= $base_path ?>img/banners/weaving.webp" alt="" width="1600" height="900">
-  <img class="hv-bg" data-src="<?= $base_path ?>img/banners/finished-textiles.webp" alt="" width="1600" height="900">
+  <img class="hv-bg is-active" src="<?= $base_path ?>img/banners/spinning.webp" srcset="<?= $base_path ?>img/banners/spinning-card.webp 800w, <?= $base_path ?>img/banners/spinning.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high">
+  <img class="hv-bg" data-src="<?= $base_path ?>img/banners/weaving.webp" data-srcset="<?= $base_path ?>img/banners/weaving-card.webp 800w, <?= $base_path ?>img/banners/weaving.webp 1600w" sizes="100vw" alt="" width="1600" height="900">
+  <img class="hv-bg" data-src="<?= $base_path ?>img/banners/finished-textiles.webp" data-srcset="<?= $base_path ?>img/banners/finished-textiles-card.webp 800w, <?= $base_path ?>img/banners/finished-textiles.webp 1600w" sizes="100vw" alt="" width="1600" height="900">
  </div>
  <span class="hv-shade" aria-hidden="true"></span>
  <div class="hm-wrap hv-inner">
@@ -34,7 +34,7 @@ $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
  <nav class="hm-wrap hv-tiles" aria-label="<?= $he($home_copy['fields']) ?>">
   <?php foreach ([1,2,3] as $tile_index=>$id): $sector=$home_sectors[$id]; $key=$sector['key']; ?>
   <a class="hv-tile" href="<?= $base_path ?>index.php?page=<?= $id === 1 ? 'agriculture' : 'service_detail&amp;id='.$id ?>">
-   <img src="<?= $he(site_media_url($sector['image'])) ?>" alt="" width="160" height="160" loading="lazy">
+   <img src="<?= $he(site_media_url($sector['thumb'])) ?>" alt="" width="72" height="72">
    <span><small>0<?= $tile_index + 1 ?></small><strong><?= $he($home_copy[$key]) ?></strong></span>
    <?= huge_icon('arrow-up-right') ?>
   </a>
@@ -51,7 +51,7 @@ $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
  </div>
  <dl class="hm-facts hm-reveal">
   <div><dt><?= $he($home_copy['founded']) ?></dt><dd>2020</dd></div>
-  <div><dt><?= $he($home_copy['fields']) ?></dt><dd><?= count($home_sectors) + 1 ?></dd></div>
+  <div><dt><?= $he($home_copy['fields']) ?></dt><dd><?= count($home_sectors) ?></dd></div>
   <div><dt><?= $he($home_copy['turkmenistan']) ?> · <?= $he($home_copy['home']) ?></dt><dd><?= $he($home_copy['ashgabat']) ?></dd></div>
  </dl>
 </section>
@@ -77,7 +77,7 @@ $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
 
 <section class="hm-inside hm-wrap" id="inside" aria-labelledby="inside-title">
  <div class="hm-inside-photos hm-reveal">
-  <figure class="hm-photo-main"><img src="<?= $base_path ?>img/concepts/blanket-folding-enhanced.webp" alt="<?= $he($home_copy['enhanced_alt']) ?>" width="1122" height="1402" loading="lazy"></figure>
+  <figure class="hm-photo-main"><img src="<?= $base_path ?>img/concepts/blanket-folding-enhanced-card.webp" srcset="<?= $base_path ?>img/concepts/blanket-folding-enhanced-card.webp 720w, <?= $base_path ?>img/concepts/blanket-folding-enhanced.webp 1122w" sizes="(max-width: 900px) 100vw, 45vw" alt="<?= $he($home_copy['enhanced_alt']) ?>" width="1122" height="1402" loading="lazy"></figure>
  </div>
  <div class="hm-inside-copy">
   <p class="hm-label hm-reveal"><?= $he($home_copy['inside_label']) ?></p>
@@ -90,7 +90,7 @@ $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
 
 <section class="hm-agri" aria-labelledby="build-title">
  <div class="hm-agri-stage">
-  <img src="<?= $base_path ?>img/research/df903h-hero-landscape.webp" alt="DFAM DF903H" width="1672" height="941" loading="lazy">
+  <img src="<?= $base_path ?>img/research/df903h-hero-landscape-1280.webp" srcset="<?= $base_path ?>img/research/df903h-hero-landscape-card.webp 800w, <?= $base_path ?>img/research/df903h-hero-landscape-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" alt="DFAM DF903H" width="1280" height="720" loading="lazy">
   <div class="hm-agri-panel hm-reveal">
    <p class="hm-label"><?= $he($home_copy['build_label']) ?></p>
    <h2 class="hm-h2" id="build-title"><?= $he($home_copy['build_title']) ?> <span><?= $he($home_copy['build_em']) ?></span></h2>
@@ -104,11 +104,6 @@ $home_machines = require __DIR__.'/../inc/machinery-catalogue.php';
   <?php endforeach; ?>
  </ul>
 </section>
-
-<section class="hm-komteks" aria-labelledby="home-komteks-title"><div class="hm-wrap hm-komteks-in">
- <a class="hm-komteks-visual" href="<?= $base_path ?>index.php?page=komteks"><img src="<?= $base_path ?>img/products/komteks/screw.webp" alt="Komteks KSK D 55" width="1534" height="1052" loading="lazy" decoding="async"></a>
- <div class="hm-komteks-copy"><h2 id="home-komteks-title"><?= $he($home_copy['komteks_title']) ?></h2><p><?= $he($home_copy['komteks_desc']) ?></p><a class="hm-btn" href="<?= $base_path ?>index.php?page=komteks"><?= $he($home_copy['komteks_link']) ?><?= huge_icon('arrow-up-right') ?></a></div>
-</div></section>
 
 <?php if ($home_news && (int)($menu_enabled['news'] ?? 1)): ?>
 <section class="hm-news hm-wrap" id="journal" aria-labelledby="journal-title">

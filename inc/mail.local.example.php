@@ -9,5 +9,5 @@ return [
     'smtp_password' => '',
     'from_email' => 'dadebaygurbanow333@gmail.com',
     'from_name' => 'Gerçek Ýigit',
-    'to_email' => 'dadebaygurbanow333@gmail.com',
+    'to_email' => 'info@gercekyigit.com.tm, dadebaygurbanow333@gmail.com',
 ];

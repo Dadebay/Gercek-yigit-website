@@ -6,7 +6,7 @@ $page = $_GET['page'] ?? 'home';
 $page = preg_replace('/[^a-z0-9_\-]/i','', $page);
 
 // allowed pages map to files in pages/
-$allowed = ['home','about','services','service_detail','agriculture','komteks','projects','project_detail','certificates','news','news_detail','contact','search','subscribe','gallery','catalogues'];
+$allowed = ['home','about','services','service_detail','agriculture','projects','project_detail','certificates','news','news_detail','contact','search','subscribe','gallery','catalogues'];
 if (!in_array($page, $allowed)) $page = 'home';
 
 if ($page === 'services' && (int)($_GET['id'] ?? 0) > 0) $page = 'service_detail';
